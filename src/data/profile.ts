@@ -29,6 +29,8 @@ export interface FeaturedProject {
   technologies: string[];
   disclosure: string;
   process?: string[];
+  example?: 'agrocommunity' | 'documentacion' | 'bolsillo';
+  detail?: { title: string; description: string };
 }
 
 export interface CvOption {
@@ -52,6 +54,7 @@ export interface Profile {
   capabilities: Capability[];
   stack: string[];
   projects: FeaturedProject[];
+  workProjects: FeaturedProject[];
   languages: string[];
   training: Training[];
 }
@@ -171,7 +174,36 @@ export const profile: Profile = {
       technologies: ['React Native', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'pgvector', 'Python', 'FastAPI', 'JWT'],
       disclosure: 'Aplicación móvil · comunicación y consulta documental',
       process: ['Documentos', 'Búsqueda semántica', 'Respuesta con fuentes'],
+      example: 'agrocommunity',
     },
+    {
+      title: 'Documentación Automatizada',
+      category: 'DevOps · primera versión',
+      challenge: 'Preparar los documentos de un pase a producción requiere reunir información del código y completar datos que solo conoce el equipo que ejecuta el cambio.',
+      contribution: 'Construí un generador local que lee un repositorio Git, recoge datos del pase en un formulario y prepara borradores de Word y Excel. El primer lector cubre proyectos Maven con manifiestos de OpenShift 4.',
+      outcome: 'Entrega los borradores, un registro de fuentes y un ZIP para revisión. Los datos de ejecución y las aprobaciones quedan pendientes hasta que el equipo los confirme.',
+      disclosure: 'Herramienta local para preparar pases a producción',
+      technologies: ['Python', 'Flask', 'Git', 'Maven', 'OpenShift 4', 'OOXML'],
+      process: ['Leer el repositorio', 'Completar el pase', 'Generar borradores'],
+      example: 'documentacion',
+      detail: {
+        title: 'Skill de desarrollo · solid-documentacion',
+        description: 'Escribí una guía para ampliar y revisar la herramienta. Por ejemplo, un lector para otro tipo de repositorio puede incorporarse sin cambiar el formulario ni los renderizadores de Office.',
+      },
+    },
+    {
+      title: 'Bolsillo Claro',
+      category: 'Proyecto personal · primera versión',
+      challenge: 'Registrar ingresos y gastos y consultar cuánto queda disponible durante el mes desde el celular o el computador.',
+      contribution: 'Desarrollé una aplicación web adaptable con reglas de dinero y fechas separadas de la interfaz. Usé Supabase para autenticar y guardar los movimientos, con acceso a los mismos datos desde ambos dispositivos.',
+      outcome: 'Cada movimiento actualiza el resumen de ingresos, gastos y saldo del mes.',
+      disclosure: 'Aplicación web de finanzas personales',
+      technologies: ['React', 'TypeScript', 'Vite', 'Supabase', 'PostgreSQL'],
+      process: ['Registrar un gasto', 'Guardar el movimiento', 'Actualizar el resumen'],
+      example: 'bolsillo',
+    },
+  ],
+  workProjects: [
     {
       title: 'Portal de gestión de distribuidores',
       category: 'Desarrollo full stack · empresa',
@@ -210,6 +242,14 @@ export const profile: Profile = {
       challenge: 'Adaptar el despliegue de aplicaciones existentes a OpenShift 4 y mantener su operación en distintos ambientes.',
       contribution: 'Ajusté imágenes y manifiestos por ambiente, revisé pipelines de Jenkins, resultados de SonarQube y el estado de servicios. Configuré recursos de proyectos para los despliegues y apoyé pruebas y puesta en producción.',
       technologies: ['GitLab', 'Jenkins', 'Docker', 'SonarQube', 'Kubernetes', 'OpenShift 4'],
+      disclosure: 'Descripción general · repositorios privados',
+    },
+    {
+      title: 'Integración de solicitudes y monitoreo',
+      category: 'Full Stack y observabilidad · empresa',
+      challenge: 'Dar visibilidad a solicitudes de un sistema interno mediante una interfaz de consulta y un tablero de métricas.',
+      contribution: 'Trabajé en un flujo que normaliza solicitudes, las guarda en MySQL y las expone mediante una API para la interfaz Angular. El ambiente con Docker Compose incluye Grafana y sus tableros.',
+      technologies: ['Angular', 'Java', 'Spring Boot', 'MySQL', 'Docker Compose', 'Grafana'],
       disclosure: 'Descripción general · repositorios privados',
     },
   ],

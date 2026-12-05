@@ -1,0 +1,123 @@
+---
+import type { FeaturedProject } from '../data/profile';
+
+interface Props {
+  example: NonNullable<FeaturedProject['example']>;
+}
+
+const { example } = Astro.props;
+const titles = {
+  agrocommunity: 'Ver una consulta con fuentes',
+  documentacion: 'Ver los documentos de un pase',
+  bolsillo: 'Probar el registro de un gasto',
+};
+const income = 15000;
+const expenses = 6450;
+const currency = new Intl.NumberFormat('es-EC', { style: 'currency', currency: 'USD' });
+---
+
+<details class="project-example">
+  <summary>{titles[example]}</summary>
+  <div class="example-content">
+    <p class="example-caption">Ejemplo con datos ficticios</p>
+
+    {example === 'agrocommunity' && (
+      <dl class="example-fields">
+        <div><dt>Pregunta de un socio</dt><dd>¿Qué necesito para solicitar un certificado de afiliación?</dd></div>
+        <div><dt>Respuesta</dt><dd>Presenta el formulario de solicitud y una copia de tu identificación en la secretaría de la asociación.</dd></div>
+        <div><dt>Fuente de la respuesta</dt><dd>Guía de trámites de la asociación, PDF, página 3</dd></div>
+      </dl>
+    )}
+
+    {example === 'documentacion' && (
+      <dl class="example-fields">
+        <div><dt>Datos encontrados en Git</dt><dd>Servicio de inventario, versión 1.2.0 y verificación en <code>/health</code>.</dd></div>
+        <div><dt>Borradores de salida</dt><dd>Dos documentos Word y una hoja Excel, con un registro de fuentes dentro del ZIP.</dd></div>
+        <div><dt>Pendiente de revisión</dt><dd>Resultado de las pruebas, responsable y aprobación del pase.</dd></div>
+      </dl>
+    )}
+
+    {example === 'bolsillo' && (
+      <div data-budget-example data-income={income} data-expenses={expenses}>
+        <dl class="example-totals">
+          <div><dt>Ingresos</dt><dd>{currency.format(income / 100)}</dd></div>
+          <div><dt>Gastos</dt><dd data-budget-spent>{currency.format(expenses / 100)}</dd></div>
+          <div><dt>Saldo</dt><dd data-budget-balance>{currency.format((income - expenses) / 100)}</dd></div>
+        </dl>
+        <form class="example-form" data-budget-form hidden>
+          <label for="budget-amount">Monto del gasto en USD</label>
+          <div>
+            <input id="budget-amount" name="amount" type="number" inputmode="decimal" min="0.01" max="9999.99" step="0.01" value="8.50" required />
+            <button type="submit">Registrar gasto</button>
+          </div>
+        </form>
+        <p class="example-status" data-budget-status role="status"></p>
+      </div>
+    )}
+  </div>
+</details>
+
+<script>
+  const example = document.querySelector<HTMLElement>('[data-budget-example]');
+  const form = example?.querySelector<HTMLFormElement>('[data-budget-form]');
+  const amount = form?.querySelector<HTMLInputElement>('input');
+  const spent = example?.querySelector<HTMLElement>('[data-budget-spent]');
+  const balance = example?.querySelector<HTMLElement>('[data-budget-balance]');
+  const status = example?.querySelector<HTMLElement>('[data-budget-status]');
+
+  if (example && form && amount && spent && balance && status) {
+    const income = Number(example.dataset.income);
+    let expenses = Number(example.dataset.expenses);
+    const currency = new Intl.NumberFormat('es-EC', { style: 'currency', currency: 'USD' });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!amount.validity.valid) return;
+
+      const cents = Math.round(amount.valueAsNumber * 100);
+      expenses += cents;
+      spent.textContent = currency.format(expenses / 100);
+      balance.textContent = currency.format((income - expenses) / 100);
+      status.textContent = `Gasto de ${currency.format(cents / 100)} registrado. Saldo del ejemplo: ${balance.textContent}.`;
+    });
+    form.hidden = false;
+  }
+</script>
+
+<style>
+  .example-content { padding: 0 14px 14px; }
+  .example-caption { margin-bottom: 12px; color: var(--dim); font-size: .875rem; }
+  .example-fields, .example-totals { margin: 0; }
+  .example-fields { display: grid; gap: 9px; }
+  .example-fields > div, .example-totals > div {
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--surface);
+  }
+  dt { margin-bottom: 4px; color: var(--accent); font-size: .875rem; font-weight: 700; }
+  dd { margin: 0; font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
+  .example-totals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .example-totals > div { padding-inline: clamp(6px, 2vw, 12px); }
+  .example-totals dd { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .example-form { margin-top: 14px; }
+  .example-form label { display: block; margin-bottom: 6px; font-size: .875rem; }
+  .example-form > div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .example-form input, .example-form button { min-height: 44px; padding: 8px 12px; border-radius: 8px; }
+  .example-form input {
+    width: 8rem;
+    border: 1px solid var(--line-strong);
+    color: var(--text);
+    background: var(--surface);
+    font: inherit;
+  }
+  .example-form button {
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    background: var(--surface);
+    cursor: pointer;
+  }
+  .example-form button:hover { background: var(--surface-raised); }
+  .example-status { margin: 10px 0 0; color: var(--muted); font-size: .875rem; line-height: 1.5; }
+  .example-status:empty { margin: 0; }
+</style>

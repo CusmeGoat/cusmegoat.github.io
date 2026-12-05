@@ -1,0 +1,43 @@
+---
+import type { FeaturedProject } from '../data/profile';
+import ProjectExample from './ProjectExample.astro';
+
+interface Props {
+  project: FeaturedProject;
+  featured?: boolean;
+}
+
+const { project, featured = false } = Astro.props;
+---
+
+<article class:list={['project-card', { 'project-card-featured': featured }]} id={project.example}>
+  <p class="project-card-head">{project.category}</p>
+  <div class="project-card-body">
+    <div class="project-title-block">
+      <h3>{project.title}</h3>
+      <p>{project.disclosure}</p>
+    </div>
+    <dl class="project-facts">
+      <div><dt>Reto</dt><dd>{project.challenge}</dd></div>
+      <div><dt>Mi aporte</dt><dd>{project.contribution}</dd></div>
+      {project.outcome && <div><dt>Resultado</dt><dd>{project.outcome}</dd></div>}
+    </dl>
+  </div>
+  {project.process && (
+    <ol class="project-process" aria-label={`Flujo de ${project.title}`}>
+      {project.process.map((step, index) => (
+        <li><span aria-hidden="true">{index + 1}</span><strong>{step}</strong></li>
+      ))}
+    </ol>
+  )}
+  {project.detail && (
+    <div class="project-detail">
+      <h4>{project.detail.title}</h4>
+      <p>{project.detail.description}</p>
+    </div>
+  )}
+  {project.example && <ProjectExample example={project.example} />}
+  <ul class="project-technologies" aria-label={`Tecnologías de ${project.title}`}>
+    {project.technologies.map((technology) => <li>{technology}</li>)}
+  </ul>
+</article>

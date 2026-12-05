@@ -1,0 +1,288 @@
+---
+import { profile } from '../data/profile';
+import OwlMark from './OwlMark.astro';
+---
+
+<div class="badge-stage" data-profile-badge>
+  <svg class="badge-ribbon" aria-hidden="true" focusable="false">
+    <g class="ribbon-center">
+      <path class="ribbon-edge" d="M 0 28 V 160" />
+      <path class="ribbon-fabric" d="M 0 28 V 160" />
+      <path class="ribbon-stitch" d="M 0 28 V 160" />
+    </g>
+  </svg>
+  <span class="badge-pin" aria-hidden="true"></span>
+
+  <div class="badge-position" data-badge-position>
+    <figure class="badge-card" data-badge-card>
+      <span class="badge-clip" aria-hidden="true"></span>
+      <div class="badge-photo">
+        <img src="/jose-carlos-cusme.png" alt={`Retrato de ${profile.name}`} width="533" height="800" fetchpriority="high" decoding="async" draggable="false" />
+      </div>
+      <figcaption class="badge-identity">
+        <div>
+          <strong>José Carlos Cusme</strong>
+          <span>Full Stack &amp; DevOps</span>
+        </div>
+        <span class="badge-mark" aria-hidden="true"><OwlMark /></span>
+      </figcaption>
+      <button class="badge-handle" type="button" aria-label="Balancear la credencial" data-badge-handle hidden></button>
+    </figure>
+  </div>
+
+  <p class="badge-hint" data-badge-hint hidden>Arrastra la credencial</p>
+</div>
+
+<style>
+  .badge-stage {
+    --ribbon-edge: #102d55;
+    --ribbon-fabric: #3869a5;
+    --ribbon-stitch: #b7d9ff;
+    position: relative;
+    padding-block: 151px 46px;
+  }
+
+  .badge-ribbon {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke-linecap: round;
+    pointer-events: none;
+  }
+
+  .ribbon-center { transform: translateX(50%); transform-box: view-box; }
+  .ribbon-edge { stroke: var(--ribbon-edge); stroke-width: 16px; }
+  .ribbon-fabric { stroke: var(--ribbon-fabric); stroke-width: 12px; }
+  .ribbon-stitch { stroke: var(--ribbon-stitch); stroke-width: 1px; stroke-dasharray: 2 5; }
+
+  .badge-pin {
+    position: absolute;
+    top: 17px;
+    left: calc(50% - 11px);
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 31%, var(--accent), var(--ribbon-edge) 76%);
+    box-shadow: 0 3px 9px rgb(0 0 0 / 34%);
+  }
+
+  .badge-position { width: clamp(164px, 54%, 238px); margin-inline: auto; }
+
+  .badge-card {
+    position: relative;
+    margin: 0;
+    padding: 23px 11px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 17px;
+    background: linear-gradient(145deg, var(--surface-raised), var(--surface));
+    box-shadow: 0 24px 52px rgb(1 14 35 / 33%), inset 0 1px 0 var(--line);
+    transform-origin: center 9px;
+  }
+
+  .badge-clip {
+    position: absolute;
+    top: -12px;
+    left: calc(50% - 9px);
+    width: 18px;
+    height: 25px;
+    border: 1px solid #506e91;
+    border-radius: 5px;
+    background: linear-gradient(100deg, #57789f, #c8e0fa 45%, #6c8aab 86%);
+    box-shadow: 0 3px 0 2px rgb(4 16 34 / 23%);
+  }
+
+  .badge-photo { overflow: hidden; border-radius: 9px; background: var(--surface-raised); }
+
+  .badge-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.07;
+    object-fit: cover;
+    object-position: center 29%;
+  }
+
+  .badge-identity { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-top: 11px; }
+  .badge-identity strong { display: block; color: var(--text); font-family: 'Space Grotesk', 'Segoe UI', sans-serif; font-size: clamp(13px, 1.5vw, 17px); line-height: 1.3; }
+  .badge-identity div > span { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
+  .badge-mark { display: grid; flex: 0 0 28px; place-items: center; color: var(--accent); }
+
+  .badge-handle {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .badge-handle[data-dragging] { cursor: grabbing; }
+
+  .badge-hint {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  :global([data-theme='light']) .badge-card {
+    box-shadow: 0 24px 52px rgb(30 77 142 / 18%), inset 0 1px 0 white;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .badge-handle, .badge-hint { display: none; }
+  }
+</style>
+
+<script>
+  const stage = document.querySelector<HTMLElement>('[data-profile-badge]');
+  const position = stage?.querySelector<HTMLElement>('[data-badge-position]');
+  const card = stage?.querySelector<HTMLElement>('[data-badge-card]');
+  const handle = stage?.querySelector<HTMLButtonElement>('[data-badge-handle]');
+  const hint = stage?.querySelector<HTMLElement>('[data-badge-hint]');
+  const strands = stage?.querySelectorAll<SVGPathElement>('.badge-ribbon path');
+
+  if (stage && position && card && handle && hint && strands && 'PointerEvent' in window) {
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const pivotY = 28;
+    const cordLength = 132;
+    let length = cordLength;
+    let angle = 0;
+    let velocity = 0;
+    let tilt = 0;
+    let angularLimit = 0;
+    let frame = 0;
+    let previousTime = 0;
+    let dragged = false;
+    let pointer: { id: number; x: number; y: number; pivotX: number; pivotY: number; time: number } | undefined;
+
+    const clamp = (value: number, low: number, high: number) => Math.min(Math.max(value, low), high);
+
+    const render = () => {
+      const x = Math.sin(angle) * length;
+      const y = Math.cos(angle) * length;
+      const slack = cordLength - length;
+      const bend = clamp(slack * 0.7, 0, 32) * (angle < 0 ? -1 : 1);
+      const curve = `M 0 ${pivotY} C ${x * 0.28 + bend} ${pivotY + y * 0.35}, ${x * 0.72 + bend} ${pivotY + y * 0.74}, ${x} ${pivotY + y}`;
+      strands.forEach((strand) => strand.setAttribute('d', curve));
+      position.style.transform = `translate(${x}px, ${y - cordLength}px)`;
+      const roll = clamp(-angle * 22 - velocity * 2, -15, 15);
+      card.style.transform = `perspective(560px) rotateZ(${roll}deg) rotateY(${tilt}deg)`;
+    };
+
+    const measure = () => {
+      const sideRoom = Math.max(0, (stage.clientWidth - card.offsetWidth) / 2 - 28);
+      angularLimit = Math.asin(Math.min(sideRoom / cordLength, 0.88));
+      angle = clamp(angle, -angularLimit, angularLimit);
+      render();
+    };
+
+    const reset = () => {
+      cancelAnimationFrame(frame);
+      frame = previousTime = angle = velocity = tilt = 0;
+      length = cordLength;
+      render();
+    };
+
+    const tick = (now: number) => {
+      const dt = previousTime ? Math.min((now - previousTime) / 1000, 0.025) : 1 / 60;
+      previousTime = now;
+      velocity += (-23 * Math.sin(angle) - 2.5 * velocity) * dt;
+      angle += velocity * dt;
+      if (Math.abs(angle) > angularLimit) {
+        angle = Math.sign(angle) * angularLimit;
+        velocity *= -0.25;
+      }
+      length += (cordLength - length) * (1 - Math.exp(-11 * dt));
+      tilt += (angle * 17 + velocity * 4 - tilt) * (1 - Math.exp(-9 * dt));
+
+      if (Math.abs(angle) < 0.004 && Math.abs(velocity) < 0.015 && cordLength - length < 0.2 && Math.abs(tilt) < 0.2) {
+        reset();
+        return;
+      }
+      render();
+      frame = requestAnimationFrame(tick);
+    };
+
+    const swing = () => {
+      if (frame || reducedMotion.matches) return;
+      previousTime = 0;
+      frame = requestAnimationFrame(tick);
+    };
+
+    handle.addEventListener('pointerdown', (event) => {
+      if (pointer || event.button !== 0) return;
+      pointer = {
+        id: event.pointerId, x: event.clientX, y: event.clientY,
+        pivotX: Math.sin(angle) * length, pivotY: Math.cos(angle) * length,
+        time: event.timeStamp,
+      };
+      dragged = false;
+      cancelAnimationFrame(frame);
+      frame = velocity = 0;
+      handle.setPointerCapture(event.pointerId);
+      handle.setAttribute('data-dragging', '');
+    });
+
+    handle.addEventListener('pointermove', (event) => {
+      if (!pointer || event.pointerId !== pointer.id) return;
+      const dx = event.clientX - pointer.x;
+      const dy = event.clientY - pointer.y;
+      if (!dragged && Math.hypot(dx, dy) < 4) return;
+      dragged = true;
+
+      const x = pointer.pivotX + dx;
+      const y = Math.max(28, pointer.pivotY + dy);
+      const nextAngle = clamp(Math.atan2(x, y), -angularLimit, angularLimit);
+      const dt = Math.max((event.timeStamp - pointer.time) / 1000, 0.012);
+      velocity = 0.55 * clamp((nextAngle - angle) / dt, -2.8, 2.8) + 0.45 * velocity;
+      angle = nextAngle;
+      length = clamp(Math.hypot(x, y), 68, cordLength);
+      tilt = angle * 17 + velocity * 3;
+      pointer.time = event.timeStamp;
+      render();
+    });
+
+    const release = (event: PointerEvent) => {
+      if (!pointer || event.pointerId !== pointer.id) return;
+      if (event.type !== 'pointerup' || event.timeStamp - pointer.time > 90) velocity = 0;
+      pointer = undefined;
+      handle.removeAttribute('data-dragging');
+      swing();
+    };
+
+    handle.addEventListener('pointerup', release);
+    handle.addEventListener('pointercancel', release);
+    handle.addEventListener('lostpointercapture', release);
+    handle.addEventListener('click', (event) => {
+      if (event.detail && dragged) return;
+      velocity = angle > 0.15 ? -2.2 : 2.2;
+      swing();
+    });
+
+    const syncMotion = () => {
+      handle.hidden = hint.hidden = reducedMotion.matches;
+      if (!reducedMotion.matches) return;
+      if (pointer && handle.hasPointerCapture(pointer.id)) handle.releasePointerCapture(pointer.id);
+      pointer = undefined;
+      handle.removeAttribute('data-dragging');
+      reset();
+    };
+
+    reducedMotion.addEventListener('change', syncMotion);
+    new ResizeObserver(measure).observe(stage);
+    measure();
+    syncMotion();
+  }
+</script>
