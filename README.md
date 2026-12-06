@@ -26,7 +26,7 @@ La organización sigue **composición de componentes** y **separación entre dat
 | `src/components/` | Secciones reutilizables: presentación, franja de tecnologías, perfil, experiencia, habilidades, proyectos, formación y contacto. |
 | `src/styles/global.css` | Colores, tipografía, diseño adaptable y reglas de movimiento reducido. |
 | `public/` | Archivos que se copian tal cual al sitio, incluidos el retrato, el icono y el CV público. |
-| `scripts/build_public_cv.py` | Genera tres diseños PDF del mismo CV público desde un único conjunto de datos. |
+| `scripts/build_public_cv.py` | Genera los tres diseños PDF y el Word editable a partir de los mismos datos del CV público. |
 | `.github/workflows/deploy.yml` | Comprueba, construye y publica el sitio automáticamente. |
 | `package.json` / `package-lock.json` | Dependencias y comandos de desarrollo, con versiones reproducibles. |
 | `astro.config.mjs` / `tsconfig.json` | Configuración de Astro y TypeScript. |
@@ -56,7 +56,9 @@ Para cambiar textos, fechas o enlaces, edita `src/data/profile.ts`. Para cambiar
 
 Los casos empresariales usan títulos genéricos y descripciones públicas de alto nivel; no incluyen código, clientes, nombres internos ni enlaces a repositorios privados. Antes de editar un caso, verifica que el reto, el aporte personal y el stack puedan divulgarse.
 
-El botón **Descargar CV** ofrece tres diseños PDF: sobrio ATS, moderno con foto y editorial. Los archivos están en `public/cv-jose-carlos-cusme-{ats,moderno,editorial}.pdf`; la URL antigua `public/cv-jose-carlos-cusme-montenegro.pdf` apunta a una copia del diseño moderno para conservar enlaces existentes. Todos se generan con los mismos datos definidos en `scripts/build_public_cv.py`. Para regenerarlos, instala `reportlab` y `pypdf` y ejecuta `python scripts/build_public_cv.py`. El script comprueba que no aparezcan teléfono, segundo correo ni nombres internos. Revisa los PDF antes de publicar; el CV original privado no forma parte del repositorio.
+El botón **Descargar CV** ofrece tres diseños PDF (sobrio ATS, moderno con foto y editorial) y un Word editable. Los archivos están en `public/cv-jose-carlos-cusme-{ats,moderno,editorial}.pdf` y `public/cv-jose-carlos-cusme.docx`. La URL antigua `public/cv-jose-carlos-cusme-montenegro.pdf` abre una copia del PDF moderno.
+
+Para regenerar los cuatro archivos desde los mismos datos, instala `reportlab`, `pypdf` y `python-docx` y ejecuta `python scripts/build_public_cv.py`. El script valida los enlaces y comprueba que no aparezcan el teléfono, el segundo correo ni nombres internos. Revisa la maquetación de los documentos antes de publicar.
 
 ## Publicación
 

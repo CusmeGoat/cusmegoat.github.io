@@ -73,6 +73,19 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       const copyStatus = document.querySelector<HTMLElement>('[data-copy-status]');
       const mobileMenu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
       const cvDownload = document.querySelector<HTMLDetailsElement>('.cv-download');
+      const cvPanel = cvDownload?.querySelector<HTMLElement>('.cv-download-panel');
+      const siteHeader = document.querySelector<HTMLElement>('.site-header');
+      const placeCvPanel = () => {
+        if (!cvDownload?.open || !cvPanel?.offsetParent) return;
+        const anchor = cvPanel.offsetParent.getBoundingClientRect();
+        const above = anchor.top - (siteHeader?.getBoundingClientRect().bottom ?? 0) - 18;
+        const below = window.innerHeight - anchor.bottom - 18;
+        const opensUp = cvPanel.scrollHeight > below && above > below;
+        cvDownload.toggleAttribute('data-open-up', opensUp);
+        cvPanel.style.maxHeight = `${Math.max(140, opensUp ? above : below)}px`;
+      };
+      cvDownload?.addEventListener('toggle', placeCvPanel);
+      window.addEventListener('resize', placeCvPanel);
       document.addEventListener('click', (event) => {
         if (cvDownload?.open && event.target instanceof Node && !cvDownload.contains(event.target)) cvDownload.open = false;
       });
@@ -82,7 +95,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           cvDownload.querySelector('summary')?.focus();
         }
       });
-      cvDownload?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => { cvDownload.open = false; }));
+      cvDownload?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+        cvDownload.open = false;
+        cvDownload.querySelector('summary')?.focus();
+      }));
       mobileMenu?.querySelectorAll('a').forEach((link) => {
         link.addEventListener('click', () => {
           mobileMenu.open = false;

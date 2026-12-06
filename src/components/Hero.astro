@@ -13,14 +13,25 @@ import ProfileBadge from './ProfileBadge.astro';
       <div class="hero-actions">
         <a class="button button-primary" href="#proyectos">Ver proyectos <span aria-hidden="true">↗</span></a>
         <details class="cv-download">
-          <summary class="button button-secondary" aria-label="Elegir versión del CV para descargar">Descargar CV <span aria-hidden="true">⌄</span></summary>
+          <summary class="button button-secondary">
+            <span class="cv-download-label">Descargar CV <small>PDF y Word</small></span>
+            <span aria-hidden="true">⌄</span>
+          </summary>
           <div class="cv-download-panel">
-            <p>ELIGE UNA VERSIÓN EN PDF</p>
-            {profile.cvOptions.map((option) => (
-              <a href={option.href} download>
-                <span><strong>{option.name}</strong>{option.recommended && <em>Recomendado</em>}<small>{option.description}</small></span>
-                <span aria-hidden="true">↓</span>
-              </a>
+            {profile.cvFormats.map((format) => (
+              <div class="cv-download-group" role="group" aria-labelledby={`cv-format-${format.id}`}>
+                <p id={`cv-format-${format.id}`}>{format.label}</p>
+                <ul>
+                  {format.options.map((option) => (
+                    <li>
+                      <a href={option.href} download aria-label={`Descargar CV ${option.name} en ${format.label}`}>
+                        <strong>{option.name}</strong>{option.recommended && <em>Recomendado</em>}
+                        <small>{option.description}</small>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         </details>

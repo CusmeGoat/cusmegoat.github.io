@@ -40,6 +40,12 @@ export interface CvOption {
   recommended?: boolean;
 }
 
+interface CvFormat {
+  id: 'pdf' | 'word';
+  label: string;
+  options: CvOption[];
+}
+
 export interface Profile {
   name: string;
   role: string;
@@ -49,7 +55,7 @@ export interface Profile {
   email: string;
   github: string;
   linkedin: string;
-  cvOptions: CvOption[];
+  cvFormats: CvFormat[];
   experience: Experience[];
   capabilities: Capability[];
   stack: string[];
@@ -70,10 +76,23 @@ export const profile: Profile = {
   email: 'cusmegoat2003@hotmail.com',
   github: 'https://github.com/CusmeGoat',
   linkedin: 'https://www.linkedin.com/in/jose-carlos-cusme-montenegro-a87b432b0/',
-  cvOptions: [
-    { name: 'Sobrio ATS', description: 'Lectura lineal para postulaciones', href: '/cv-jose-carlos-cusme-ats.pdf' },
-    { name: 'Moderno', description: 'Diseño azul con fotografía', href: '/cv-jose-carlos-cusme-moderno.pdf', recommended: true },
-    { name: 'Editorial', description: 'Diseño tipográfico elegante', href: '/cv-jose-carlos-cusme-editorial.pdf' },
+  cvFormats: [
+    {
+      id: 'pdf',
+      label: 'PDF',
+      options: [
+        { name: 'Sobrio ATS', description: 'Lectura lineal para postulaciones', href: '/cv-jose-carlos-cusme-ats.pdf', recommended: true },
+        { name: 'Moderno', description: 'Diseño azul con fotografía', href: '/cv-jose-carlos-cusme-moderno.pdf' },
+        { name: 'Editorial', description: 'Diseño tipográfico', href: '/cv-jose-carlos-cusme-editorial.pdf' },
+      ],
+    },
+    {
+      id: 'word',
+      label: 'Word (.docx)',
+      options: [
+        { name: 'Editable', description: 'Una columna, con texto editable', href: '/cv-jose-carlos-cusme.docx' },
+      ],
+    },
   ],
   experience: [
     {
