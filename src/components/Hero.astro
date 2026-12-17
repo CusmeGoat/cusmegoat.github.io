@@ -8,10 +8,18 @@ import ProfileBadge from './ProfileBadge.astro';
   <div class="container hero-grid">
     <div class="hero-copy" data-reveal>
       <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Ingeniero en Sistemas de Información</p>
-      <h1>Construyo soluciones <em>de extremo a extremo.</em></h1>
-      <p class="hero-description">{profile.introduction}</p>
+      <h1>
+        <span data-recruiter>Desarrollador<br /><em>Full Stack</em> y DevOps.</span>
+        <span data-technical>Del código al <em>despliegue.</em></span>
+      </h1>
+      <p class="hero-description">
+        <span data-recruiter>En HITSS Ecuador desarrollo aplicaciones con Java, Spring Boot y Angular. Integro datos con Oracle y MongoDB y automatizo despliegues en OpenShift.</span>
+        <span data-technical>Sigue una consulta de AgroCommunity desde la app hasta PostgreSQL o prueba qué ocurre cuando falla un despliegue en OpenShift.</span>
+      </p>
       <div class="hero-actions">
-        <a class="button button-primary" href="#proyectos">Ver proyectos <span aria-hidden="true">↗</span></a>
+        <a class="button button-primary" href="#experiencia" data-recruiter>Ver experiencia <span aria-hidden="true">↓</span></a>
+        <a class="button button-primary" href="#arquitectura" data-technical>Explorar C4 <span aria-hidden="true">↓</span></a>
+        <a class="button button-secondary" href="#devops" data-technical>Simular despliegue</a>
         <details class="cv-download">
           <summary class="button button-secondary">
             <span class="cv-download-label">Descargar CV <small>PDF y Word</small></span>
@@ -29,6 +37,9 @@ import ProfileBadge from './ProfileBadge.astro';
           </ul>
         </details>
       </div>
+      <a class="lab-invite" href="#arquitectura" data-recruiter data-enhanced>
+        Explorar arquitectura y DevOps <span aria-hidden="true">↗</span>
+      </a>
       <div class="hero-meta">
         <span>{profile.location}</span>
         <span>Full Stack <span class="meta-star" aria-hidden="true">✳</span> DevOps</span>

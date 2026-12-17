@@ -23,6 +23,8 @@ const { project, featured = false } = Astro.props;
       {project.outcome && <div><dt>Resultado</dt><dd>{project.outcome}</dd></div>}
     </dl>
   </div>
+  {project.example === 'agrocommunity' && <a class="case-link" data-enhanced href="#arquitectura">Explorar arquitectura C4 <span aria-hidden="true">↗</span></a>}
+  {project.example === 'documentacion' && <a class="case-link" data-enhanced href="#devops">Probar el simulador DevOps <span aria-hidden="true">↗</span></a>}
   {project.process && (
     <ol class="project-process" aria-label={`Flujo de ${project.title}`}>
       {project.process.map((step, index) => (

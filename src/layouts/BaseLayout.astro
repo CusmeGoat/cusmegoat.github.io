@@ -26,8 +26,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <script is:inline>
+      const root = document.documentElement;
+      const lab = location.hash === '#devops' || location.hash === '#arquitectura';
+      root.dataset.view = lab ? 'technical' : 'recruiter';
+      root.dataset.demo = location.hash === '#devops' ? 'devops' : 'architecture';
       try {
-        if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.dataset.theme = 'light';
+        if (localStorage.getItem('portfolio-theme') === 'light') root.dataset.theme = 'light';
+        if (localStorage.getItem('portfolio-view') === 'technical') root.dataset.view = 'technical';
       } catch { /* El sitio sigue funcionando si el navegador bloquea el almacenamiento. */ }
     </script>
   </head>
@@ -35,6 +40,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <slot />
     <script>
+      import '../scripts/portfolioView';
+
       const themeToggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
       const syncThemeToggle = () => {
         const isLight = document.documentElement.dataset.theme === 'light';

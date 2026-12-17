@@ -1,0 +1,26 @@
+---
+import Architecture from './Architecture';
+import Deployment from './Deployment';
+import '../styles/lab.css';
+---
+
+<section class="lab" data-technical aria-labelledby="lab-title">
+  <span id="arquitectura" class="lab-anchor"></span>
+  <span id="devops" class="lab-anchor"></span>
+  <div class="container">
+    <div class="lab-bar">
+      <h2 id="lab-title"><span aria-hidden="true"></span> Laboratorio técnico</h2>
+      <nav aria-label="Demostraciones">
+        <a href="#arquitectura" data-demo-choice="architecture">Arquitectura C4</a>
+        <a href="#devops" data-demo-choice="devops">Simulador DevOps</a>
+      </nav>
+    </div>
+    <div class="lab-case" data-demo-panel="architecture">
+      <Architecture client:visible />
+    </div>
+    <div class="lab-case" data-demo-panel="devops">
+      <Deployment client:visible />
+    </div>
+    <a class="lab-more" href="#proyectos">Ver los proyectos <span aria-hidden="true">↓</span></a>
+  </div>
+</section>

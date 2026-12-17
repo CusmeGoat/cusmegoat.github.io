@@ -38,6 +38,15 @@ La organización sigue **composición de componentes** y **separación entre dat
 
 La credencial de la portada usa [Lanyard de React Bits](https://reactbits.dev/components/lanyard), tomado de la [revisión 5427a69](https://github.com/DavidHDev/react-bits/tree/5427a690fb5f489113f83cbfbde0f29e7f345e0c). La adaptación añade soporte de teclado y conserva un retrato estático cuando el visitante prefiere reducir el movimiento o WebGL no está disponible. La [licencia de React Bits](public/licenses/react-bits.txt) se incluye en el sitio publicado.
 
+## Vistas y laboratorio
+
+La vista inicial **Reclutador** resume la experiencia y los proyectos. **Técnico** muestra los detalles de implementación y el laboratorio. El selector de la cabecera guarda la preferencia en `portfolio-view` cuando el navegador lo permite. Los enlaces a las demostraciones activan directamente la vista técnica. Ambas vistas comparten la misma credencial y las descargas del CV.
+
+- [Arquitectura C4](https://cusmegoat.github.io/#arquitectura) permite seleccionar niveles y recorrer una consulta con datos ficticios. Los niveles de contexto y contenedores presentan AgroCommunity. Los componentes y clases son ejemplos conceptuales. El contenido está en `src/components/Architecture.tsx`.
+- [Simulador DevOps](https://cusmegoat.github.io/#devops) permite desplegar v1.2, simular un HTTP 503 y revertir a v1.1. El estado se gestiona en `src/components/Deployment.tsx` con temporizadores locales. No ejecuta comandos ni se conecta a Jenkins o a OpenShift.
+
+Antes de publicar, prueba los enlaces directos, la navegación por teclado, los dos temas y las dos rutas del simulador. Comprueba que al volver a Reclutador siguen disponibles el CV y el contacto.
+
 ## Desarrollo local
 
 Requiere Node.js 24 o superior. Desde la carpeta del proyecto:
