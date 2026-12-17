@@ -26,7 +26,9 @@ La organización sigue **composición de componentes** y **separación entre dat
 | `src/components/` | Secciones reutilizables: presentación, franja de tecnologías, perfil, experiencia, habilidades, proyectos, formación y contacto. |
 | `src/styles/global.css` | Colores, tipografía, diseño adaptable y reglas de movimiento reducido. |
 | `public/` | Archivos que se copian tal cual al sitio, incluidos el retrato, el icono y el CV público. |
-| `scripts/build_public_cv.py` | Genera los tres diseños PDF y el Word editable a partir de los mismos datos del CV público. |
+| `scripts/cv_content.py` | Contenido del CV público, sin datos de contacto privados. |
+| `scripts/build_cv_word.py` | Maquetación en Word con foto, experiencia, proyectos, conocimientos y formación. |
+| `scripts/build_public_cv.py` | Genera y valida el Word editable y su exportación en PDF. |
 | `.github/workflows/deploy.yml` | Comprueba, construye y publica el sitio automáticamente. |
 | `package.json` / `package-lock.json` | Dependencias y comandos de desarrollo, con versiones reproducibles. |
 | `astro.config.mjs` / `tsconfig.json` | Configuración de Astro y TypeScript. |
@@ -56,9 +58,13 @@ Para cambiar textos, fechas o enlaces, edita `src/data/profile.ts`. Para cambiar
 
 Los casos empresariales usan títulos genéricos y descripciones públicas de alto nivel; no incluyen código, clientes, nombres internos ni enlaces a repositorios privados. Antes de editar un caso, verifica que el reto, el aporte personal y el stack puedan divulgarse.
 
-El botón **Descargar CV** ofrece tres diseños PDF (sobrio ATS, moderno con foto y editorial) y un Word editable. Los archivos están en `public/cv-jose-carlos-cusme-{ats,moderno,editorial}.pdf` y `public/cv-jose-carlos-cusme.docx`. La URL antigua `public/cv-jose-carlos-cusme-montenegro.pdf` abre una copia del PDF moderno.
+## CV público
 
-Para regenerar los cuatro archivos desde los mismos datos, instala `reportlab`, `pypdf` y `python-docx` y ejecuta `python scripts/build_public_cv.py`. El script valida los enlaces y comprueba que no aparezcan el teléfono, el segundo correo ni nombres internos. Revisa la maquetación de los documentos antes de publicar.
+El botón **Descargar CV** ofrece el [PDF](public/cv-jose-carlos-cusme-montenegro.pdf) y el [Word editable](public/cv-jose-carlos-cusme.docx) de tres páginas. Las direcciones PDF anteriores con sufijos `-ats`, `-moderno` y `-editorial` conservan copias idénticas para los enlaces que ya se compartieron.
+
+Edita `scripts/cv_content.py` y ejecuta `python -B scripts/build_public_cv.py` en Windows con PowerShell 7, Microsoft Word, las fuentes Calibri y Aptos y los paquetes de Python `python-docx` y `pypdf`. El generador crea el Word desde datos públicos y lo exporta a PDF en una carpeta temporal. Antes de copiar los archivos a `public/`, comprueba el contenido, la paginación del PDF, los destinos de los enlaces y los datos de contacto. Revisa la maquetación antes de publicar.
+
+Para validar los archivos existentes en cualquier plataforma con ambos paquetes de Python, ejecuta `python -B scripts/build_public_cv.py --check`. La compilación de Astro y GitHub Pages utilizan los documentos ya generados y no requieren Word.
 
 ## Publicación
 

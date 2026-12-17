@@ -17,23 +17,16 @@ import ProfileBadge from './ProfileBadge.astro';
             <span class="cv-download-label">Descargar CV <small>PDF y Word</small></span>
             <span aria-hidden="true">⌄</span>
           </summary>
-          <div class="cv-download-panel">
+          <ul class="cv-download-panel" aria-label="Formatos del CV">
             {profile.cvFormats.map((format) => (
-              <div class="cv-download-group" role="group" aria-labelledby={`cv-format-${format.id}`}>
-                <p id={`cv-format-${format.id}`}>{format.label}</p>
-                <ul>
-                  {format.options.map((option) => (
-                    <li>
-                      <a href={option.href} download aria-label={`Descargar CV ${option.name} en ${format.label}`}>
-                        <strong>{option.name}</strong>{option.recommended && <em>Recomendado</em>}
-                        <small>{option.description}</small>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <li>
+                <a href={format.href} download aria-label={`Descargar CV en ${format.label}`}>
+                  <strong>{format.label}</strong>
+                  <small>{format.description}</small>
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </details>
       </div>
       <div class="hero-meta">

@@ -33,17 +33,10 @@ export interface FeaturedProject {
   detail?: { title: string; description: string };
 }
 
-export interface CvOption {
-  name: string;
+interface CvFormat {
+  label: string;
   description: string;
   href: string;
-  recommended?: boolean;
-}
-
-interface CvFormat {
-  id: 'pdf' | 'word';
-  label: string;
-  options: CvOption[];
 }
 
 export interface Profile {
@@ -78,20 +71,14 @@ export const profile: Profile = {
   linkedin: 'https://www.linkedin.com/in/jose-carlos-cusme-montenegro-a87b432b0/',
   cvFormats: [
     {
-      id: 'pdf',
       label: 'PDF',
-      options: [
-        { name: 'Sobrio ATS', description: 'Lectura lineal para postulaciones', href: '/cv-jose-carlos-cusme-ats.pdf', recommended: true },
-        { name: 'Moderno', description: 'Diseño azul con fotografía', href: '/cv-jose-carlos-cusme-moderno.pdf' },
-        { name: 'Editorial', description: 'Diseño tipográfico', href: '/cv-jose-carlos-cusme-editorial.pdf' },
-      ],
+      description: 'Para leer, imprimir o compartir',
+      href: '/cv-jose-carlos-cusme-montenegro.pdf',
     },
     {
-      id: 'word',
       label: 'Word (.docx)',
-      options: [
-        { name: 'Editable', description: 'Una columna, con texto editable', href: '/cv-jose-carlos-cusme.docx' },
-      ],
+      description: 'Documento editable',
+      href: '/cv-jose-carlos-cusme.docx',
     },
   ],
   experience: [
