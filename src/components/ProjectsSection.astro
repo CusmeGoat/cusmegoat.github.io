@@ -2,39 +2,22 @@
 import { profile } from '../data/profile';
 import ProjectCard from './ProjectCard.astro';
 import SectionIntro from './SectionIntro.astro';
-import { FiSmartphone, FiFolder, FiPieChart } from 'react-icons/fi';
 import '../styles/showcase.css';
-
-const selectors = {
-  agrocommunity: { label: 'AgroCommunity', icon: FiSmartphone },
-  documentacion: { label: 'Documentación', icon: FiFolder },
-  bolsillo: { label: 'Bolsillo Claro', icon: FiPieChart },
-};
 ---
 
 <section id="proyectos" class="section projects-section">
   <div class="container">
-    <div class="show-head">
-      <SectionIntro number="01" eyebrow="PROYECTOS DESTACADOS" title="Pruébalos aquí." />
-      <nav aria-label="Proyectos interactivos" class="show-links">
-        {profile.projects.map((project) => {
-          if (!project.example) return null;
-          const { label, icon: Icon } = selectors[project.example];
-          return <a href={`#${project.example}`}><Icon aria-hidden="true" /> {label}</a>;
-        })}
-      </nav>
-    </div>
+    <SectionIntro number="01" eyebrow="PROYECTOS" title="Aplicaciones en acción." description="Prueba una consulta, genera un borrador para un despliegue o registra un gasto. Las tres demos usan datos de ejemplo en tu navegador." />
     <div class="showcase">
       {profile.projects.map((project) => <ProjectCard project={project} />)}
     </div>
-
-    <details class="work-projects">
-      <summary>Ver casos de experiencia profesional</summary>
-      <p>Mi aporte en proyectos de desarrollo, integración y despliegue. Los casos se presentan de forma general.</p>
-      <div class="projects-grid">
-        {profile.workProjects.map((project) => <ProjectCard project={project} />)}
-      </div>
-    </details>
+    <div class="work-heading" id="casos">
+      <h3>Proyectos en empresas</h3>
+      <p>Estos son mis aportes en equipos de desarrollo. Los casos omiten datos y nombres internos.</p>
+    </div>
+    <div class="projects-grid">
+      {profile.workProjects.map((project) => <ProjectCard project={project} />)}
+    </div>
   </div>
 </section>
 

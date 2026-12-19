@@ -79,18 +79,53 @@ const levels: Level[] = [
   },
 ];
 
+const passages = [
+  { title: 'Asamblea anual', distance: 0.76 },
+  { title: 'Solicitud de certificado', distance: 0.05 },
+  { title: 'Entrega del certificado', distance: 0.21 },
+];
+
+// Interpret only the order and limit of this exercise. No database or code execution.
+function SearchExercise() {
+  const [query, setQuery] = useState('ORDER BY distancia DESC LIMIT 2');
+  const [result, setResult] = useState('');
+  function check() {
+    const match = /^order\s+by\s+distancia(?:\s+(asc|desc))?\s+limit\s+([1-3])\s*;?$/i.exec(query.trim());
+    if (!match) {
+      setResult('Usa ORDER BY distancia, el orden ASC o DESC y LIMIT con un valor de 1 a 3.');
+      return;
+    }
+    const direction = match[1]?.toUpperCase() === 'DESC' ? -1 : 1;
+    const rows = [...passages].sort((a, b) => direction * (a.distance - b.distance)).slice(0, Number(match[2]));
+    const hint = direction < 0 ? 'La distancia más baja debe ir primero.' : rows.length !== 2 ? 'Limita el resultado a dos filas.' : 'Correcto. Recuperaste las dos fuentes más cercanas.';
+    setResult(rows.map(row => row.title).join(' → ') + '. ' + hint);
+  }
+  return (
+    <form className="sql-example" onSubmit={event => { event.preventDefault(); check(); }}>
+      <label htmlFor="sql-order">Reto SQL opcional</label>
+      <p>Devuelve los dos fragmentos más relevantes. Cuanto menor sea la distancia, mayor será la coincidencia. Edita la última línea y comprueba el resultado.</p>
+      <ul>{passages.map(row => <li key={row.title}>{row.title} · {row.distance.toFixed(2)}</li>)}</ul>
+      <code>SELECT titulo FROM fragmentos</code>
+      <div>
+        <textarea id="sql-order" rows={2} autoComplete="off" spellCheck={false} value={query} maxLength={90}
+          onChange={event => { setQuery(event.target.value); setResult(''); }} />
+        <button type="submit" className="button button-secondary">Probar consulta</button>
+      </div>
+      <p role="status">{result}</p>
+    </form>
+  );
+}
+
 export default function Architecture() {
   const [level, setLevel] = useState(1);
   const [step, setStep] = useState(0);
   const { nodes, scope } = levels[level];
   const node = nodes[step];
-  const result = step === nodes.length;
-  const last = step === nodes.length - 1;
 
   return (
     <article aria-labelledby="agro-title">
       <header className="lab-heading">
-        <div><p className="lab-kicker">Proyecto de tesis</p><h3 id="agro-title">AgroCommunity</h3></div>
+        <div><p className="lab-kicker">Arquitectura C4 · Proyecto de tesis</p><h3 id="agro-title">AgroCommunity</h3></div>
         <div className="lab-options" role="group" aria-label="Nivel del modelo C4">
           {levels.map(({ label }, i) => (
             <button type="button" key={label} aria-pressed={level === i}
@@ -100,6 +135,7 @@ export default function Architecture() {
           ))}
         </div>
       </header>
+      <p className="lab-description">La aplicación busca la respuesta en los documentos de la asociación. Elige un elemento para ver su función o abre «Código» para resolver un reto SQL.</p>
       <p className="lab-question">¿Qué necesito para solicitar un certificado de afiliación?</p>
       <div className="lab-map">
         <p className="lab-scope">{scope}</p>
@@ -117,16 +153,15 @@ export default function Architecture() {
       </div>
       <div className="lab-bottom">
         <div role="status" aria-atomic="true">
-          <h4>{result ? 'Respuesta de ejemplo · Datos ficticios' : `${step + 1} de ${nodes.length} · ${node.name}`}</h4>
-          <p>{result ? 'Presenta el formulario y una copia de tu identificación en secretaría. Puedes comprobarlo en la Guía de trámites de la asociación, página 3.' : node.description}</p>
+          <h4>{node.name}</h4>
+          <p>{node.description}</p>
         </div>
-        <div className="lab-actions">
-          <button type="button" className="lab-back" disabled={step === 0} aria-label="Paso anterior" onClick={() => setStep(step - 1)}>←</button>
-          <button type="button" className="button button-primary" onClick={() => setStep(result ? 0 : step + 1)}>
-            {result ? 'Reiniciar' : last ? 'Ver respuesta' : 'Siguiente paso'} <span aria-hidden="true">{result ? '↺' : '→'}</span>
-          </button>
+        <div className="lab-answer">
+          <h4>Respuesta de ejemplo</h4>
+          <p>Presenta el formulario y una copia de tu identificación en secretaría. Fuente ficticia, Guía de trámites, página 3.</p>
         </div>
       </div>
+      {level === 3 && <SearchExercise />}
     </article>
   );
 }

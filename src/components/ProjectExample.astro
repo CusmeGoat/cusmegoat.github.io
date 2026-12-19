@@ -1,6 +1,6 @@
 ---
 import type { FeaturedProject } from '../data/profile';
-import { FiArrowUpRight, FiFileText, FiGitBranch, FiRotateCcw, FiCheck, FiPlus, FiDollarSign, FiPackage } from 'react-icons/fi';
+import { FiArrowUpRight, FiFileText, FiGitBranch, FiRotateCcw, FiCheck, FiPlus, FiPackage } from 'react-icons/fi';
 import { LuSprout } from 'react-icons/lu';
 
 interface Props {
@@ -59,7 +59,7 @@ const usd = new Intl.NumberFormat('es-EC', { style: 'currency', currency: 'USD' 
 
   {example === 'bolsillo' && (
     <div class="demo-window wallet" data-income={income} data-expenses={expenses}>
-      <div class="demo-brand"><FiDollarSign aria-hidden="true" /> Bolsillo Claro
+      <div class="demo-brand"><img src="/mi-bolsillo.png" width="40" height="40" alt="" /> Mi Bolsillo
         <button type="button" aria-label="Reiniciar saldo" title="Reiniciar saldo" data-reset data-enhanced><FiRotateCcw /></button>
       </div>
       <div class="balance">

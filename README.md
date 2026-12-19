@@ -44,22 +44,22 @@ La portada combina la credencial 3D con un fondo original de líneas en Canvas 2
 
 Las ideas visuales se inspiraron en [Floating Lines](https://reactbits.dev/backgrounds/floating-lines), [Magic Bento](https://reactbits.dev/components/magic-bento) y [Logo Loop](https://reactbits.dev/animations/logo-loop). Las fuentes se sirven desde el sitio. Las licencias de DM Sans, Space Grotesk y los iconos están en `public/licenses/`.
 
-Los proyectos se pueden compartir por separado. Cada demostración funciona en el navegador con datos ficticios, sin enviar formularios a un servidor. El selector admite las flechas del teclado y los botones de navegación del navegador.
+Los proyectos se pueden compartir por separado. Cada demostración funciona en el navegador con datos ficticios, sin enviar formularios a un servidor. Los tres proyectos y los casos de experiencia profesional se muestran juntos en la página.
 
 - [AgroCommunity](https://cusmegoat.github.io/#agrocommunity) muestra tres consultas con su fuente de ejemplo.
 - [Documentación Automatizada](https://cusmegoat.github.io/#documentacion) simula el contenido de un ZIP para revisión. La demo no crea archivos.
-- [Bolsillo Claro](https://cusmegoat.github.io/#bolsillo) registra gastos en memoria y permite reiniciar el saldo.
+- [Mi Bolsillo](https://cusmegoat.github.io/#bolsillo) registra gastos en memoria y permite reiniciar el saldo.
 
 Los textos profesionales están en `src/data/profile.ts`. Las demostraciones se definen en `src/components/ProjectExample.astro`, `src/scripts/showcase.ts` y `src/styles/showcase.css`.
 
-## Vistas y laboratorio
+## Skills de IA y laboratorio
 
-La vista inicial **Reclutador** resume la experiencia y los proyectos. **Técnico** muestra los detalles de implementación y el laboratorio. El selector de la cabecera guarda la preferencia en `portfolio-view` cuando el navegador lo permite. Los enlaces a las demostraciones activan directamente la vista técnica. Ambas vistas comparten la misma credencial y las descargas del CV.
+La página presenta las aplicaciones, los casos profesionales y el laboratorio en un único recorrido. La sección [Skills de IA](https://cusmegoat.github.io/#skills) distingue las instrucciones para agentes de IA de los programas de automatización. Los ejemplos son ilustrativos y no incluyen datos de repositorios privados.
 
-- [Arquitectura C4](https://cusmegoat.github.io/#arquitectura) permite seleccionar niveles y recorrer una consulta con datos ficticios. Los niveles de contexto y contenedores presentan AgroCommunity. Los componentes y clases son ejemplos conceptuales. El contenido está en `src/components/Architecture.tsx`.
+- [Arquitectura C4](https://cusmegoat.github.io/#arquitectura) permite seleccionar niveles y recorrer una consulta con datos ficticios. Los niveles de contexto y contenedores presentan AgroCommunity. Los componentes y clases son ejemplos conceptuales. En el nivel Código se puede probar un ejercicio guiado de ordenación SQL con datos locales. El contenido está en `src/components/Architecture.tsx`.
 - [Simulador DevOps](https://cusmegoat.github.io/#devops) permite desplegar v1.2, simular un HTTP 503 y revertir a v1.1. El estado se gestiona en `src/components/Deployment.tsx` con temporizadores locales. No ejecuta comandos ni se conecta a Jenkins o a OpenShift.
 
-Antes de publicar, prueba los enlaces directos, la navegación por teclado, los dos temas y las dos rutas del simulador. Comprueba que al volver a Reclutador siguen disponibles el CV y el contacto.
+Antes de publicar, prueba los enlaces directos, la navegación por teclado, los dos temas y las dos rutas del simulador. Comprueba que las tres demos están visibles y siguen disponibles el CV y el contacto.
 
 ## Desarrollo local
 

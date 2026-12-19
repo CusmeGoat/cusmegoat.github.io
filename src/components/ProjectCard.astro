@@ -1,52 +1,32 @@
 ---
 import type { FeaturedProject } from '../data/profile';
 import ProjectExample from './ProjectExample.astro';
-import ProjectFacts from './ProjectFacts.astro';
-import { FiArrowUpRight, FiChevronDown } from 'react-icons/fi';
+import { FiArrowUpRight } from 'react-icons/fi';
 
 interface Props {
   project: FeaturedProject;
 }
-
 const { project } = Astro.props;
+const links = {
+  agrocommunity: { href: '#arquitectura', text: 'Ver arquitectura C4' },
+  documentacion: { href: '#devops', text: 'Simular despliegue' },
+  bolsillo: { href: 'https://bolsillo-cusme.vercel.app/', text: 'Abrir Mi Bolsillo' },
+};
+const action = project.example && links[project.example];
+const Tag = project.example ? 'h3' : 'h4';
 ---
 
 <article class:list={['project-card', { 'project-live': project.example }]} id={project.example} data-spotlight>
-  <div class="project-copy">
+  <header class="project-intro">
     <p class="project-card-head">{project.category}</p>
-    <div class="project-card-body">
-      <div class="project-title-block">
-        <h3>{project.title}</h3>
-        <p>{project.summary ?? project.disclosure}</p>
-      </div>
-      {!project.example && <ProjectFacts project={project} />}
-    </div>
-    <ul class="project-technologies" aria-label={`Tecnologías de ${project.title}`}>
-      {project.technologies.map((technology) => <li>{technology}</li>)}
-    </ul>
-    {project.example && (
-      <div class="project-actions">
-        <details class="case-notes">
-          <summary>Ver el caso <FiChevronDown aria-hidden="true" /></summary>
-          <ProjectFacts project={project} />
-        </details>
-        {project.example === 'agrocommunity' && <a class="case-link" data-enhanced href="#arquitectura">Explorar C4 <FiArrowUpRight aria-hidden="true" /></a>}
-        {project.example === 'documentacion' && <a class="case-link" data-enhanced href="#devops">Simular despliegue <FiArrowUpRight aria-hidden="true" /></a>}
-      </div>
-    )}
-    {project.process && (
-      <ol class="project-process" aria-label={`Flujo de ${project.title}`}>
-        {project.process.map((step, index) => (
-          <li><span aria-hidden="true">{index + 1}</span><strong>{step}</strong></li>
-        ))}
-      </ol>
-    )}
-    {project.detail && (
-      <div class="project-detail">
-        <h4>{project.detail.title}</h4>
-        <p>{project.detail.description}</p>
-      </div>
-    )}
-  </div>
+    <Tag>{project.title}</Tag>
+    <p>{project.summary}</p>
+  </header>
   {project.example && <ProjectExample example={project.example} />}
+  <ul class="project-technologies" aria-label={`Tecnologías de ${project.title}`}>
+    {project.technologies.map((technology) => <li>{technology}</li>)}
+  </ul>
+  {action && <a class="case-link" href={action.href} target={action.href.startsWith('https:') ? '_blank' : undefined} rel="noopener noreferrer">
+    {action.text} <FiArrowUpRight aria-hidden="true" />
+  </a>}
 </article>

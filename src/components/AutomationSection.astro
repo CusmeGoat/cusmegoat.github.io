@@ -1,0 +1,109 @@
+---
+import { FiGitBranch, FiLayers, FiCalendar, FiMic, FiUploadCloud, FiClipboard, FiShare2, FiArrowUpRight } from 'react-icons/fi';
+import SectionIntro from './SectionIntro.astro';
+
+const skills = [
+  {
+    id: 'migracion-openshift4',
+    title: 'Migraciones a OpenShift 4',
+    icon: FiGitBranch,
+    purpose: 'Guía a un agente para comparar la aplicación de origen con la de destino y detectar qué falta para desplegarla con Jenkins.',
+    example: 'Revisa si este servicio de Spring Boot está listo para migrar.',
+    result: 'Cambios de configuración y comprobaciones pendientes, sin modificar las reglas de negocio.',
+    target: '#devops',
+    link: 'Probar el simulador',
+  },
+  {
+    id: 'solid-documentacion',
+    title: 'Revisión de código con SOLID',
+    icon: FiLayers,
+    purpose: 'Guía al agente para ampliar el generador de documentos sin mezclar la lectura de Git, las reglas de negocio y la creación de archivos de Office.',
+    example: 'Añade un lector para otro tipo de repositorio.',
+    result: 'Un adaptador que se puede probar sin cambiar el formulario ni la generación de documentos.',
+    target: '#documentacion',
+    link: 'Ver el generador',
+  },
+  {
+    id: 'diagramas-drawio',
+    title: 'Diagramas de arquitectura',
+    icon: FiShare2,
+    purpose: 'Convierte la estructura de un proyecto o una descripción del sistema en diagramas editables de draw.io. La utilicé para documentar Mi Bolsillo.',
+    example: 'Muestra cómo se registra un gasto desde el teléfono.',
+    result: 'Vistas C4 con los sistemas, servicios y conexiones que intervienen en el registro.',
+    target: '#bolsillo',
+    link: 'Conocer Mi Bolsillo',
+  },
+];
+const tools = [
+  { icon: FiClipboard, title: 'Revisión de solicitudes', description: 'Automaticé la validación de datos y la detección de solicitudes duplicadas antes de preparar borradores para aprobación.', stack: 'Python · Playwright · MCP' },
+  { icon: FiCalendar, title: 'Recordatorios de cumpleaños', description: 'Programé un bot que comprueba las fechas de cumpleaños y avisa por WhatsApp al resto del grupo sin incluir a quien cumple años.', stack: 'Node.js · WhatsApp' },
+  { icon: FiMic, title: 'Notas de voz a tareas', description: 'Diseñé un prototipo para Android que transcribe notas de voz y las convierte en tareas en el propio dispositivo.', stack: 'Kotlin · Jetpack Compose · Room' },
+  { icon: FiUploadCloud, title: 'Publicación del portafolio', description: 'Automaticé la revisión de tipos y la compilación de este sitio. Si ambas pasan, el flujo publica la nueva versión en GitHub Pages.', stack: 'Astro · TypeScript · GitHub Actions' },
+];
+---
+
+<section class="section automation" id="skills">
+  <div class="container">
+    <SectionIntro number="02" eyebrow="SKILLS DE IA" title="Automatización con agentes de IA." description="Una skill reúne instrucciones y criterios de revisión que un agente puede reutilizar. Escribí estas tres para tareas que se repiten en mis proyectos." />
+    <div class="skill-gallery">
+      {skills.map(({ id, title, icon: Icon, purpose, example, result, target, link }) => (
+        <article id={id} data-spotlight>
+          <div class="skill-name"><Icon aria-hidden="true" /><code>{id}</code></div>
+          <h3>{title}</h3>
+          <p>{purpose}</p>
+          <div class="request">
+            <span>Ejemplo de uso</span>
+            <blockquote>«{example}»</blockquote>
+            <p>{result}</p>
+          </div>
+          <a class="case-link" href={target}>{link} <FiArrowUpRight aria-hidden="true" /></a>
+        </article>
+      ))}
+    </div>
+    <h3 class="tools-title">Otras automatizaciones</h3>
+    <div class="everyday">
+      {tools.map(({ icon: Icon, title, description, stack }) => (
+        <article>
+          <div class="skill-icon" aria-hidden="true"><Icon /></div>
+          <div><h4>{title}</h4><p>{description}</p><small>{stack}</small></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .automation { background: var(--bg-soft); }
+  .skill-gallery, .everyday { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+  .skill-gallery article {
+    --tint: var(--accent);
+    display: flex; flex-direction: column; min-width: 0; border-radius: 19px; padding: clamp(18px,2vw,27px);
+    border: 1px solid var(--line-strong);
+    background: linear-gradient(145deg, color-mix(in srgb, var(--tint) 8%, var(--surface)), var(--surface) 50%);
+  }
+  .skill-gallery article:first-child { --tint: #ffad99; }
+  .skill-gallery article:last-child { --tint: #7ddedc; }
+  :global([data-theme="light"]) .skill-gallery article:first-child { --tint: #a44020; }
+  :global([data-theme="light"]) .skill-gallery article:last-child { --tint: #00695f; }
+  .skill-name { display: flex; align-items: center; gap: 10px; font-size: 22px; color: var(--tint); margin-bottom: 22px; }
+  code { font: 600 .8rem ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+  h3, h4 { font-family: 'Space Grotesk', sans-serif; font-weight: 650; margin: 0 0 12px; font-size: 1.36rem; line-height: 1.2; letter-spacing: -.03em; text-wrap: balance; }
+  p { margin: 0 0 19px; line-height: 1.6; font-size: .96rem; color: var(--muted); }
+  .request { margin-top: auto; border-left: 2px solid var(--tint); padding-left: 15px; }
+  .request span { font-size: .72rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--tint); }
+  blockquote { font-size: 1rem; font-weight: 580; line-height: 1.45; margin: 9px 0; }
+  .request p { margin: 0; font-size: .91rem; }
+  .case-link { margin-top: 17px; color: var(--tint); font-size: .91rem; align-self: start; }
+  .tools-title { margin: 40px 0 20px; font-size: 1.6rem; }
+  .everyday { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 30px; }
+  .everyday article { display: flex; gap: 17px; border-top: 1px solid var(--line-strong); padding-top: 21px; }
+  .skill-icon { flex: none; }
+  h4 { font-size: 1.16rem; margin-bottom: 8px; }
+  .everyday p { margin-bottom: 8px; }
+  small { color: var(--accent); font-weight: 600; }
+  @media (max-width: 950px) {
+    .skill-gallery { grid-template-columns: 1fr; }
+    .skill-name { margin-bottom: 14px; }
+  }
+  @media (max-width: 700px) { .everyday { grid-template-columns: 1fr; } }
+</style>

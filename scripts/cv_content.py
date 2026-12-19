@@ -76,7 +76,7 @@ PROJECTS = [
         ],
     ),
     (
-        "Bolsillo Claro",
+        "Mi Bolsillo",
         "Finanzas personales  |  Versión web y prototipo Android",
         "#bolsillo",
         [

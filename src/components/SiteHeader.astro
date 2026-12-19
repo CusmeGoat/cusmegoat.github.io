@@ -1,6 +1,12 @@
 ---
 import { FiSun, FiMoon } from 'react-icons/fi';
 import OwlMark from './OwlMark.astro';
+
+const links = [
+  ['proyectos', 'Proyectos'], ['skills', 'Skills de IA'], ['perfil', 'Perfil'],
+  ['experiencia', 'Experiencia'], ['laboratorio', 'Laboratorio'], ['capacidades', 'Habilidades'],
+  ['formacion', 'Formación'], ['contacto', 'Contacto'],
+];
 ---
 
 <header class="site-header">
@@ -10,24 +16,8 @@ import OwlMark from './OwlMark.astro';
       <span class="brand-name">José Carlos Cusme</span>
     </a>
     <nav class="desktop-nav" aria-label="Navegación principal">
-      <a href="#proyectos">Proyectos</a>
-      <a href="#perfil">Perfil</a>
-      <a href="#experiencia">Experiencia</a>
-      <a href="#capacidades">Habilidades</a>
-      <a href="#arquitectura" data-enhanced>Laboratorio</a>
-      <a href="#formacion">Formación</a>
-      <a href="#contacto">Contacto</a>
+      {links.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
     </nav>
-    <div class="view-picker" role="group" aria-label="Vista del portafolio" data-enhanced>
-      <button type="button" data-view-choice="recruiter">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18M12 11v3"/></svg>
-        Reclutador
-      </button>
-      <button type="button" data-view-choice="technical">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
-        Técnico
-      </button>
-    </div>
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="Activar tema claro" title="Activar tema claro">
       <span class="theme-icon theme-icon-sun" aria-hidden="true"><FiSun size={18} /></span>
       <span class="theme-icon theme-icon-moon" aria-hidden="true"><FiMoon size={18} /></span>
@@ -35,14 +25,7 @@ import OwlMark from './OwlMark.astro';
     <details class="mobile-nav">
       <summary aria-label="Abrir menú"><span></span><span></span><span></span></summary>
       <nav aria-label="Navegación móvil">
-        <a href="#proyectos">Proyectos</a>
-        <a href="#perfil">Perfil</a>
-        <a href="#experiencia">Experiencia</a>
-        <a href="#capacidades">Habilidades</a>
-        <a href="#arquitectura" data-enhanced>Arquitectura C4</a>
-        <a href="#devops" data-enhanced>Simulador DevOps</a>
-        <a href="#formacion">Formación</a>
-        <a href="#contacto">Contacto</a>
+        {links.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
       </nav>
     </details>
   </div>
