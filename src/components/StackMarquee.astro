@@ -1,14 +1,24 @@
 ---
-import { profile } from '../data/profile';
+import { FaJava, FaAws } from 'react-icons/fa6';
+import {
+  SiSpringboot, SiAngular, SiDocker, SiRedhatopenshift, SiPostgresql, SiTypescript, SiJenkins,
+  SiKubernetes, SiMongodb, SiReact, SiGitlab, SiPython, SiNodedotjs,
+} from 'react-icons/si';
+
+const stack = [
+  ['Java', FaJava], ['Spring Boot', SiSpringboot], ['Angular', SiAngular], ['Docker', SiDocker],
+  ['OpenShift', SiRedhatopenshift], ['PostgreSQL', SiPostgresql], ['TypeScript', SiTypescript],
+  ['Jenkins', SiJenkins], ['Kubernetes', SiKubernetes], ['MongoDB', SiMongodb], ['React Native', SiReact],
+  ['GitLab', SiGitlab], ['Python', SiPython], ['Node.js', SiNodedotjs], ['AWS', FaAws],
+] as const;
 ---
 
 <section class="stack-marquee" aria-label="Tecnologías con las que he trabajado y aprendido">
-  <div class="stack-marquee-label"><span class="stack-label-dot" aria-hidden="true"></span> MI STACK</div>
   <div class="stack-marquee-viewport">
     <div class="stack-marquee-track">
       {[0, 1].map((copy) => (
         <ul class="stack-marquee-list" aria-hidden={copy === 1 ? 'true' : undefined}>
-          {profile.stack.map((technology) => <li>{technology}</li>)}
+          {stack.map(([name, Icon]) => <li><Icon aria-hidden="true" /> {name}</li>)}
         </ul>
       ))}
     </div>

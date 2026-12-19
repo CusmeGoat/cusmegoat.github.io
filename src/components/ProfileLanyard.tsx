@@ -34,16 +34,30 @@ function makeFace() {
   if (!ctx) throw new Error('No se pudo preparar la cara de la credencial');
 
   const background = ctx.createLinearGradient(0, 0, FACE_WIDTH, FACE_HEIGHT);
-  background.addColorStop(0, '#1d4272');
-  background.addColorStop(.52, '#112a4c');
-  background.addColorStop(1, '#08182c');
+  background.addColorStop(0, '#343051');
+  background.addColorStop(.52, '#19192c');
+  background.addColorStop(1, '#0b0b17');
   ctx.fillStyle = background;
   ctx.fillRect(0, 0, FACE_WIDTH, FACE_HEIGHT);
-  ctx.strokeStyle = '#4b7da8';
+  const foil = ctx.createLinearGradient(0, 0, FACE_WIDTH, FACE_HEIGHT);
+  foil.addColorStop(0, '#9ae6ff');
+  foil.addColorStop(.55, '#b69bff');
+  foil.addColorStop(1, '#5440b7');
+  ctx.strokeStyle = foil;
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.roundRect(14, 14, FACE_WIDTH - 28, FACE_HEIGHT - 28, 28);
   ctx.stroke();
+
+  ctx.globalAlpha = .45;
+  ctx.lineWidth = 1.4;
+  for (let i = 0; i < 22; i++) {
+    ctx.beginPath();
+    ctx.moveTo(48 + i * 13, FACE_HEIGHT);
+    ctx.bezierCurveTo(371, 630 + i * 6, 432, 699 - i * 5, FACE_WIDTH, 500 - i * 12);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
 
   return { canvas, ctx };
 }
@@ -71,14 +85,14 @@ async function makeFaces({ portrait, mark, name, role, location }: Props) {
   const back = makeFace();
 
   front.ctx.drawImage(owl, 410, 69, 64, 64);
-  front.ctx.fillStyle = '#a7daff';
+  front.ctx.fillStyle = '#d5cdff';
   front.ctx.font = '700 22px system-ui, sans-serif';
   front.ctx.fillText('INGENIERÍA EN SISTEMAS', 34, 111, 351);
   drawPortrait(front.ctx, photo);
   front.ctx.fillStyle = '#f1f7ff';
   front.ctx.font = '700 43px system-ui, sans-serif';
   front.ctx.fillText(name, 34, 606, 444);
-  front.ctx.fillStyle = '#a7daff';
+  front.ctx.fillStyle = '#c6baff';
   front.ctx.font = '600 28px system-ui, sans-serif';
   front.ctx.fillText(role, 34, 652, 444);
 
@@ -135,8 +149,9 @@ export default function ProfileLanyard({ name, role, location, portrait, mark }:
         <scene.Lanyard
           frontImage={scene.front}
           backImage={scene.back}
-          cardColor="#183456"
-          strapColor="#3973aa"
+          cardColor="#373456"
+          strapColor="#302945"
+          strapImage="/cinta-jcc.svg"
           finish="glossy"
           metal="silver"
           size={.62}
@@ -146,7 +161,7 @@ export default function ProfileLanyard({ name, role, location, portrait, mark }:
           damping={.55}
           elasticity={.42}
           breeze={0}
-          intro={false}
+          intro={!document.documentElement.hasAttribute('data-paused')}
           flipLabel="Girar la credencial"
           onReady={() => setReady(true)}
           onUnavailable={() => {
@@ -155,7 +170,12 @@ export default function ProfileLanyard({ name, role, location, portrait, mark }:
           }}
         />
       )}
-      {ready && <p className="badge-lanyard-hint">Arrastra para balancear · Toca para girar</p>}
+      {ready && <p className="badge-lanyard-hint">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M9 12V5a1.6 1.6 0 0 1 3.2 0v6-2a1.6 1.6 0 0 1 3.2 0v3-1a1.6 1.6 0 0 1 3.2 0v2a1.6 1.6 0 0 1 3.2 0v2c0 4-2.6 7-7 7h-1c-3 0-4.5-1.4-6-3.5L4 13a1.7 1.7 0 0 1 2.6-2l2.4 2.2Z" />
+        </svg>
+        Arrastra para balancear · Toca para girar
+      </p>}
     </div>
   );
 }

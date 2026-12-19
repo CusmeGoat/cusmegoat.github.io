@@ -2,16 +2,30 @@
 import { profile } from '../data/profile';
 import ProjectCard from './ProjectCard.astro';
 import SectionIntro from './SectionIntro.astro';
+import { FiSmartphone, FiFolder, FiPieChart } from 'react-icons/fi';
+import '../styles/showcase.css';
+
+const selectors = {
+  agrocommunity: { label: 'AgroCommunity', icon: FiSmartphone },
+  documentacion: { label: 'Documentación', icon: FiFolder },
+  bolsillo: { label: 'Bolsillo Claro', icon: FiPieChart },
+};
 ---
 
 <section id="proyectos" class="section projects-section">
   <div class="container">
-    <SectionIntro number="04" eyebrow="PROYECTOS DESTACADOS" title="Problemas reales. Soluciones concretas." description="Tres proyectos que muestran cómo trabajo con aplicaciones, datos y automatización." />
-
-    <div class="projects-grid">
-      {profile.projects.map((project, index) => (
-        <ProjectCard project={project} featured={index === 0} />
-      ))}
+    <div class="show-head">
+      <SectionIntro number="01" eyebrow="PROYECTOS DESTACADOS" title="Pruébalos aquí." />
+      <nav aria-label="Proyectos interactivos" class="show-links">
+        {profile.projects.map((project) => {
+          if (!project.example) return null;
+          const { label, icon: Icon } = selectors[project.example];
+          return <a href={`#${project.example}`}><Icon aria-hidden="true" /> {label}</a>;
+        })}
+      </nav>
+    </div>
+    <div class="showcase">
+      {profile.projects.map((project) => <ProjectCard project={project} />)}
     </div>
 
     <details class="work-projects">
@@ -23,3 +37,7 @@ import SectionIntro from './SectionIntro.astro';
     </details>
   </div>
 </section>
+
+<script>
+  import '../scripts/showcase';
+</script>

@@ -16,7 +16,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#07101f" />
+    <meta name="theme-color" content="#090910" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_EC" />
     <meta property="og:title" content={title} />
@@ -48,7 +48,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         const label = isLight ? 'Activar tema oscuro' : 'Activar tema claro';
         themeToggle?.setAttribute('aria-label', label);
         themeToggle?.setAttribute('title', label);
-        document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content', isLight ? '#f4f8ff' : '#07101f');
+        document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content', isLight ? '#f4f8ff' : '#090910');
       };
       syncThemeToggle();
       themeToggle?.addEventListener('click', () => {

@@ -1,29 +1,33 @@
 ---
+import { FaGithub, FaLinkedin } from 'react-icons/fa6';
+import { FiArrowDownRight, FiChevronDown, FiDownload, FiMail, FiMapPin, FiPause, FiPlay } from 'react-icons/fi';
 import { profile } from '../data/profile';
 import ProfileBadge from './ProfileBadge.astro';
+import '../styles/hero.css';
 ---
 
-<section id="inicio" class="hero">
-  <div class="hero-glow" aria-hidden="true"></div>
+<section id="inicio" class="hero" aria-labelledby="intro-title">
+  <div class="light-field" aria-hidden="true">
+    <canvas data-ribbons></canvas>
+  </div>
   <div class="container hero-grid">
-    <div class="hero-copy" data-reveal>
-      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Ingeniero en Sistemas de Información</p>
-      <h1>
-        <span data-recruiter>Desarrollador<br /><em>Full Stack</em> y DevOps.</span>
-        <span data-technical>Del código al <em>despliegue.</em></span>
+    <div class="hero-copy">
+      <p class="hero-intro"><span aria-hidden="true"></span> Hola, soy <strong>José Carlos Cusme</strong></p>
+      <h1 id="intro-title">
+        <span data-recruiter>Full Stack<br /><em>&amp; DevOps.</em></span>
+        <span data-technical>Del código<br /><em>al despliegue.</em></span>
       </h1>
       <p class="hero-description">
-        <span data-recruiter>En HITSS Ecuador desarrollo aplicaciones con Java, Spring Boot y Angular. Integro datos con Oracle y MongoDB y automatizo despliegues en OpenShift.</span>
-        <span data-technical>Sigue una consulta de AgroCommunity desde la app hasta PostgreSQL o prueba qué ocurre cuando falla un despliegue en OpenShift.</span>
+        <span data-recruiter>En HITSS Ecuador desarrollo aplicaciones con <strong>Java y Angular</strong>, integro APIs y datos, y automatizo despliegues en <strong>OpenShift</strong>.</span>
+        <span data-technical>Sigue una consulta de AgroCommunity hasta PostgreSQL o simula un fallo y recupera la versión estable en OpenShift.</span>
       </p>
       <div class="hero-actions">
-        <a class="button button-primary" href="#experiencia" data-recruiter>Ver experiencia <span aria-hidden="true">↓</span></a>
-        <a class="button button-primary" href="#arquitectura" data-technical>Explorar C4 <span aria-hidden="true">↓</span></a>
+        <a class="button button-primary" href="#proyectos" data-recruiter>Ver proyectos <FiArrowDownRight aria-hidden="true" /></a>
+        <a class="button button-primary" href="#arquitectura" data-technical>Explorar C4 <FiArrowDownRight aria-hidden="true" /></a>
         <a class="button button-secondary" href="#devops" data-technical>Simular despliegue</a>
         <details class="cv-download">
-          <summary class="button button-secondary">
-            <span class="cv-download-label">Descargar CV <small>PDF y Word</small></span>
-            <span aria-hidden="true">⌄</span>
+          <summary class="button button-secondary" aria-label="Descargar CV en PDF o Word">
+            <FiDownload aria-hidden="true" /> Descargar CV <FiChevronDown aria-hidden="true" />
           </summary>
           <ul class="cv-download-panel" aria-label="Formatos del CV">
             {profile.cvFormats.map((format) => (
@@ -37,18 +41,26 @@ import ProfileBadge from './ProfileBadge.astro';
           </ul>
         </details>
       </div>
-      <a class="lab-invite" href="#arquitectura" data-recruiter data-enhanced>
-        Explorar arquitectura y DevOps <span aria-hidden="true">↗</span>
-      </a>
-      <div class="hero-meta">
-        <span>{profile.location}</span>
-        <span>Full Stack <span class="meta-star" aria-hidden="true">✳</span> DevOps</span>
+      <div class="hero-links">
+        <a href={profile.github} aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><FaGithub /></a>
+        <a href={profile.linkedin} aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer"><FaLinkedin /></a>
+        <a href={`mailto:${profile.email}`} aria-label="Escribirme por correo" title="Escribirme por correo"><FiMail /></a>
+        <span><FiMapPin aria-hidden="true" />{profile.location}</span>
       </div>
     </div>
-
-    <div class="hero-visual" data-reveal>
+    <div class="hero-visual">
       <ProfileBadge />
     </div>
   </div>
-  <div class="hero-bottom"><span>Desliza para conocer mi trabajo</span><span aria-hidden="true">↓</span></div>
+  <div class="container hero-foot">
+    <a href="#proyectos" data-recruiter><span aria-hidden="true"></span>Explora mi trabajo</a>
+    <a href="#arquitectura" data-technical><span aria-hidden="true"></span>Ir al laboratorio</a>
+    <button type="button" data-motion data-enhanced aria-label="Pausar animaciones" title="Pausar animaciones">
+      <FiPause aria-hidden="true" /><FiPlay aria-hidden="true" />
+    </button>
+  </div>
 </section>
+
+<script>
+  import '../scripts/ribbons';
+</script>

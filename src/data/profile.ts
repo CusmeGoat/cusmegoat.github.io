@@ -22,6 +22,7 @@ export interface Training {
 
 export interface FeaturedProject {
   title: string;
+  summary?: string;
   category: string;
   challenge: string;
   contribution: string;
@@ -173,6 +174,7 @@ export const profile: Profile = {
   projects: [
     {
       title: 'AgroCommunity',
+      summary: 'Desarrollé una app para que los socios de una asociación agrícola de Daule consulten sus documentos desde el celular. Cada respuesta indica en qué página del PDF pueden verificarla.',
       category: 'Proyecto de tesis · 2026',
       challenge: 'Una asociación agrícola de Daule necesitaba mejorar la comunicación con sus socios y darles acceso remoto a documentos institucionales que antes debían consultar presencialmente.',
       contribution: 'Desarrollé la aplicación móvil y conecté sus consultas con una API. Integré un backend para documentos y autenticación, además de un servicio que indexa PDF y recupera fragmentos relevantes desde una base vectorial para responder preguntas sobre el contenido.',
@@ -184,6 +186,7 @@ export const profile: Profile = {
     },
     {
       title: 'Documentación Automatizada',
+      summary: 'Creé una herramienta que lee un repositorio Git y prepara los borradores de Word y Excel de un pase a producción. El equipo revisa las fuentes y completa las aprobaciones.',
       category: 'DevOps · primera versión',
       challenge: 'Preparar los documentos de un pase a producción requiere reunir información del código y completar datos que solo conoce el equipo que ejecuta el cambio.',
       contribution: 'Construí un generador local que lee un repositorio Git, recoge datos del pase en un formulario y prepara borradores de Word y Excel. El primer lector cubre proyectos Maven con manifiestos de OpenShift 4.',
@@ -199,6 +202,7 @@ export const profile: Profile = {
     },
     {
       title: 'Bolsillo Claro',
+      summary: 'Construí una aplicación web para registrar ingresos y gastos desde el celular o el computador. Cada movimiento actualiza el saldo del mes y se sincroniza a través de Supabase.',
       category: 'Proyecto personal · primera versión',
       challenge: 'Registrar ingresos y gastos y consultar cuánto queda disponible durante el mes desde el celular o el computador.',
       contribution: 'Desarrollé una aplicación web adaptable con reglas de dinero y fechas separadas de la interfaz. Usé Supabase para autenticar y guardar los movimientos, con acceso a los mismos datos desde ambos dispositivos.',

@@ -1,0 +1,14 @@
+---
+import type { FeaturedProject } from '../data/profile';
+
+interface Props {
+  project: FeaturedProject;
+}
+const { project } = Astro.props;
+---
+
+<dl class="project-facts">
+  <div><dt>Reto</dt><dd>{project.challenge}</dd></div>
+  <div><dt>Mi aporte</dt><dd>{project.contribution}</dd></div>
+  {project.outcome && <div><dt>Resultado</dt><dd>{project.outcome}</dd></div>}
+</dl>

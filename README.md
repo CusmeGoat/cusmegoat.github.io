@@ -38,6 +38,20 @@ La organización sigue **composición de componentes** y **separación entre dat
 
 La credencial de la portada usa [Lanyard de React Bits](https://reactbits.dev/components/lanyard), tomado de la [revisión 5427a69](https://github.com/DavidHDev/react-bits/tree/5427a690fb5f489113f83cbfbde0f29e7f345e0c). La adaptación añade soporte de teclado y conserva un retrato estático cuando el visitante prefiere reducir el movimiento o WebGL no está disponible. La [licencia de React Bits](public/licenses/react-bits.txt) se incluye en el sitio publicado.
 
+## Portada y proyectos interactivos
+
+La portada combina la credencial 3D con un fondo original de líneas en Canvas 2D. El fondo reacciona al puntero y al tocar la credencial, se detiene al salir de pantalla y respeta el movimiento reducido. El botón de pausa controla también el título y la banda de tecnologías. La implementación está en `src/scripts/ribbons.ts` y `src/styles/hero.css`.
+
+Las ideas visuales se inspiraron en [Floating Lines](https://reactbits.dev/backgrounds/floating-lines), [Magic Bento](https://reactbits.dev/components/magic-bento) y [Logo Loop](https://reactbits.dev/animations/logo-loop). Las fuentes se sirven desde el sitio. Las licencias de DM Sans, Space Grotesk y los iconos están en `public/licenses/`.
+
+Los proyectos se pueden compartir por separado. Cada demostración funciona en el navegador con datos ficticios, sin enviar formularios a un servidor. El selector admite las flechas del teclado y los botones de navegación del navegador.
+
+- [AgroCommunity](https://cusmegoat.github.io/#agrocommunity) muestra tres consultas con su fuente de ejemplo.
+- [Documentación Automatizada](https://cusmegoat.github.io/#documentacion) simula el contenido de un ZIP para revisión. La demo no crea archivos.
+- [Bolsillo Claro](https://cusmegoat.github.io/#bolsillo) registra gastos en memoria y permite reiniciar el saldo.
+
+Los textos profesionales están en `src/data/profile.ts`. Las demostraciones se definen en `src/components/ProjectExample.astro`, `src/scripts/showcase.ts` y `src/styles/showcase.css`.
+
 ## Vistas y laboratorio
 
 La vista inicial **Reclutador** resume la experiencia y los proyectos. **Técnico** muestra los detalles de implementación y el laboratorio. El selector de la cabecera guarda la preferencia en `portfolio-view` cuando el navegador lo permite. Los enlaces a las demostraciones activan directamente la vista técnica. Ambas vistas comparten la misma credencial y las descargas del CV.

@@ -1,29 +1,38 @@
 ---
 import { profile } from '../data/profile';
 import SectionIntro from './SectionIntro.astro';
+import { FiCode, FiDatabase, FiGitBranch, FiSmartphone } from 'react-icons/fi';
+const symbols = [FiCode, FiDatabase, FiGitBranch, FiSmartphone];
 ---
 
 <section id="capacidades" class="section capabilities-section">
   <div class="container">
-    <SectionIntro number="03" eyebrow="HABILIDADES" title="De la idea a producción." description="Qué hago en cada etapa y con qué herramientas he trabajado." />
+    <SectionIntro number="04" eyebrow="HABILIDADES" title="De la idea a producción." description="Qué hago en cada etapa y con qué herramientas he trabajado." />
     <div class="capability-grid">
-      {profile.capabilities.map((capability) => (
-        <article class="capability-card" data-reveal>
-          <div class="capability-top"><span>{capability.number}</span><span class="capability-arrow" aria-hidden="true">↗</span></div>
-          <h3>{capability.title}</h3>
-          <p>{capability.description}</p>
-          <ul class="capability-details" aria-label={`Actividades de ${capability.title}`}>
-            {capability.details.map((detail) => <li>{detail}</li>)}
-          </ul>
-          <ul class="tech-list" aria-label={`Tecnologías de ${capability.title}`}>
-            {capability.technologies.map((technology) => <li>{technology}</li>)}
-          </ul>
-        </article>
-      ))}
+      {profile.capabilities.map((capability, i) => {
+        const Icon = symbols[i] ?? FiCode;
+        return (
+          <article class="capability-card" data-reveal data-spotlight>
+            <div class="skill-icon" aria-hidden="true"><Icon /></div>
+            <h3>{capability.title}</h3>
+            <p>{capability.description}</p>
+            <ul class="capability-details" aria-label={`Actividades de ${capability.title}`}>
+              {capability.details.map((detail) => <li>{detail}</li>)}
+            </ul>
+            <ul class="tech-list" aria-label={`Tecnologías de ${capability.title}`}>
+              {capability.technologies.map((technology) => <li>{technology}</li>)}
+            </ul>
+          </article>
+        );
+      })}
     </div>
     <div class="language-strip" data-reveal>
       <span>Lenguajes con los que he trabajado</span>
       <div>{profile.languages.map((language) => <span>{language}</span>)}</div>
     </div>
+    <details class="work-projects">
+      <summary>Ver todas las tecnologías que he usado o estudiado</summary>
+      <ul class="tech-list">{profile.stack.map((name) => <li>{name}</li>)}</ul>
+    </details>
   </div>
 </section>
