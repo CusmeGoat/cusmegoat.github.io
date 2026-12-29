@@ -36,11 +36,11 @@ La organización sigue **composición de componentes** y **separación entre dat
 
 `dist/` se genera al compilar y no se guarda en Git. GitHub Actions lo vuelve a generar en cada publicación.
 
-La credencial de la portada usa [Lanyard de React Bits](https://reactbits.dev/components/lanyard), tomado de la [revisión 5427a69](https://github.com/DavidHDev/react-bits/tree/5427a690fb5f489113f83cbfbde0f29e7f345e0c). La adaptación añade soporte de teclado y conserva un retrato estático cuando el visitante prefiere reducir el movimiento o WebGL no está disponible. La [licencia de React Bits](public/licenses/react-bits.txt) se incluye en el sitio publicado.
+La credencial se muestra desde el HTML. `ProfileBadge.astro` y `src/scripts/badge.ts` implementan el giro con teclado o un toque y el balanceo al arrastrar. El navegador anima las transformaciones sin inicializar WebGL. La imagen WebP de la portada conserva las dimensiones del PNG que utiliza el generador del CV. El laboratorio sigue cargando React al entrar en pantalla.
 
 ## Portada y proyectos interactivos
 
-La portada combina la credencial 3D con un fondo original de líneas en Canvas 2D. El fondo reacciona al puntero y al tocar la credencial, se detiene al salir de pantalla y respeta el movimiento reducido. El botón de pausa controla también el título y la banda de tecnologías. La implementación está en `src/scripts/ribbons.ts` y `src/styles/hero.css`.
+Las ondas se dibujan en dos capas de Canvas 2D al cambiar de tamaño o de tema. El navegador mueve esas capas con CSS y las pausa al salir de la pantalla. El botón de pausa controla también el balanceo y la banda de tecnologías. El diseño de la credencial se inspira en [Lanyard de React Bits](https://reactbits.dev/components/lanyard).
 
 Las ideas visuales se inspiraron en [Floating Lines](https://reactbits.dev/backgrounds/floating-lines), [Magic Bento](https://reactbits.dev/components/magic-bento) y [Logo Loop](https://reactbits.dev/animations/logo-loop). Las fuentes se sirven desde el sitio. Las licencias de DM Sans, Space Grotesk y los iconos están en `public/licenses/`.
 

@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import bodyFont from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
+import headingFont from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -15,6 +17,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin="anonymous" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#090910" />
     <meta property="og:type" content="website" />
@@ -65,7 +69,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
               }
             });
           },
-          { threshold: 0.08, rootMargin: '0px 0px -30px 0px' },
+          { rootMargin: '0px 0px 120px 0px' },
         );
         revealItems.forEach((item) => observer.observe(item));
         document.documentElement.classList.add('motion-ready');

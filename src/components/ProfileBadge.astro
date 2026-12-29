@@ -1,103 +1,100 @@
 ---
 import { profile } from '../data/profile';
-import OwlMark from './OwlMark.astro';
-import ProfileLanyard from './ProfileLanyard';
+import { LuHand } from 'react-icons/lu';
 
-const portrait = '/jose-carlos-cusme.png';
 const name = 'José Carlos Cusme';
 const role = 'Full Stack & DevOps';
 ---
 
 <div class="badge-stage" data-profile-badge>
-  <div class="badge-fallback">
-    <figure class="badge-card">
-      <span class="badge-clip" aria-hidden="true"></span>
-      <span class="badge-card-mark" aria-hidden="true"><OwlMark /></span>
-      <div class="badge-photo">
-        <img src={portrait} alt={`Retrato de ${profile.name}`} width="533" height="800" fetchpriority="high" decoding="async" />
-      </div>
-      <figcaption>
+  <div class="pendulum">
+    <div class="strap" aria-hidden="true"></div>
+    <button class="badge" type="button" disabled aria-label="Girar la credencial de José Carlos Cusme" aria-pressed="false">
+      <span class="face front">
+        <span class="badge-caption">Ingeniería en Sistemas <img src="/favicon.svg" alt="" width="32" height="32" /></span>
+        <img class="portrait" src="/jose-carlos-cusme.webp" alt={`Retrato de ${profile.name}`} width="533" height="800" fetchpriority="high" decoding="async" draggable="false" />
         <strong>{name}</strong>
         <span>{role}</span>
-      </figcaption>
-    </figure>
+      </span>
+      <span class="face back" aria-hidden="true">
+        <img src="/favicon.svg" alt="" width="128" height="128" />
+        <strong>{name}</strong>
+        <span>{role}</span>
+        <span>{profile.location}</span>
+      </span>
+    </button>
   </div>
-  <ProfileLanyard client:visible name={name} role={role} location={profile.location} portrait={portrait} mark="/favicon.svg" />
+  <p class="badge-lanyard-hint" data-enhanced>
+    <LuHand aria-hidden="true" />
+    <span><span class="drag-hint">Arrastra para balancear · </span>Toca para girar</span>
+  </p>
 </div>
 
-<style>
-  .badge-stage {
-    position: relative;
-    height: clamp(366px, 46vw, 470px);
-  }
+<script>
+  import '../scripts/badge';
+</script>
 
-  .badge-fallback {
-    position: absolute;
-    inset: 0 0 27px;
-    display: grid;
-    justify-items: center;
-    align-items: start;
-    padding-top: clamp(72px, 10vw, 102px);
+<style>
+  .badge-stage { position: relative; container-type: size; }
+  .pendulum {
+    position: absolute; top: 0; left: 50%; width: 42cqh; height: 82%;
+    margin-left: -21cqh; transform-origin: 50% 0; perspective: 1100px;
     pointer-events: none;
   }
-  .badge-fallback::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: calc(50% - 10px);
-    width: 20px;
-    height: clamp(72px, 10vw, 102px);
-    border-inline: 2px solid #214771;
-    background: repeating-linear-gradient(0deg, #376597 0 2px, #3d71a5 2px 4px);
+  .strap {
+    position: absolute; top: 0; left: 50%; width: 19cqh; height: 6.55cqh;
+    transform-origin: left center; transform: translateY(-50%) rotate(90deg);
+    background: url('/cinta-jcc.svg') repeat-x 75% center / auto 95%;
   }
-  .badge-card {
-    position: relative;
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) auto;
-    gap: 10px;
-    width: clamp(156px, 45%, 210px);
-    aspect-ratio: 32 / 45;
-    margin: 0;
-    padding: 52px 12px 17px;
-    border: 1px solid #517eae;
-    border-radius: 13px;
-    background: linear-gradient(155deg, #1b3f6c, #0a1b30);
-    box-shadow: 0 20px 40px rgb(1 14 35 / 25%);
+  .strap::after {
+    content: ''; position: absolute; right: -1.4cqh; top: -8%; width: 3.5cqh; height: 116%;
+    background: linear-gradient(#676679, #e1e0eb 20%, #9493a2 75%, #625e74);
+    border: 1px solid #e0dff0; border-radius: .8cqh;
   }
-  .badge-clip {
-    position: absolute;
-    top: -12px;
-    left: calc(50% - 9px);
-    width: 18px;
-    height: 25px;
-    border: 1px solid #506e91;
-    border-radius: 5px;
-    background: linear-gradient(100deg, #57789f, #c8e0fa 45%, #6c8aab 86%);
+  .pendulum::after {
+    content: ''; position: absolute; left: 46%; top: 24%; height: 8.8%; width: 8%;
+    border: .6cqh solid #d1d0da; border-right-color: transparent;
+    box-shadow: inset 1px 1px 1px #636476; border-radius: 50%; transform: rotate(12deg);
   }
-  .badge-card-mark { position: absolute; top: 15px; right: 12px; width: 28px; color: #a7daff; }
-  .badge-photo { overflow: hidden; border-radius: 7px; background: #132a49; }
-  .badge-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 29%; }
-  figcaption strong, figcaption span { display: block; }
-  figcaption strong {
-    color: #eef5ff;
-    font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
-    font-size: clamp(13px, 1.55vw, 18px);
-    line-height: 1.3;
+  .badge {
+    position: absolute; inset: auto 0 0; width: 100%; aspect-ratio: 32/45; padding: 0;
+    color: #c6baff; border: 0; border-radius: 3cqh; background: transparent;
+    transform-style: preserve-3d; touch-action: pan-y; pointer-events: auto;
+    user-select: none; -webkit-user-select: none; cursor: grab;
   }
-  figcaption span { margin-top: 2px; color: #a7daff; font-size: 12px; }
-
-  .badge-stage :global(.badge-lanyard) {
-    position: absolute;
-    inset: 0 0 26px;
-    visibility: hidden;
+  .badge:active { cursor: grabbing; }
+  .badge[aria-pressed="true"] { transform: rotateY(180deg); }
+  .face {
+    position: absolute; inset: 0; display: flex; flex-direction: column; text-align: left;
+    padding: 0 6% 8%; border: 1px solid #72688c; border-radius: inherit;
+    font: 600 2.36cqh/1.35 'DM Sans', sans-serif; pointer-events: none;
+    background: radial-gradient(ellipse at 0 0, #51496b, transparent 58%), linear-gradient(140deg, #282640, #10101e);
+    box-shadow: inset 0 0 0 .7cqh #28263e, inset 0 0 0 1cqh #9b90cd, 0 3cqh 6cqh #06051838;
+    backface-visibility: hidden;
   }
-  .badge-stage :global(.badge-lanyard[data-lanyard-live]) { visibility: visible; }
-  .badge-stage:has(:global([data-lanyard-live])) .badge-fallback { opacity: 0; }
-  .badge-stage :global(.lanyard-canvas:focus-visible) { outline-offset: -4px; border-radius: 10px; }
-  .badge-stage :global(.badge-lanyard-hint) {
-    margin: 6px 0 0;
-    color: var(--muted);
-    font-size: .875rem;
-    text-align: center;
+  .face::before {
+    content: ''; position: absolute; top: 3.5%; left: 39%; width: 22%; height: 3.5%;
+    background: #14142b; border-radius: 2cqh; box-shadow: inset 0 1px 2px #07071d, 0 1px #8f88ab;
+  }
+  .badge-caption {
+    display: flex; align-items: center; justify-content: space-between; height: 20%; padding-top: 12%;
+    font-size: 1.82cqh; color: #e2dfff; text-transform: uppercase; font-weight: 750;
+  }
+  .badge-caption img { width: 14%; height: auto; }
+  .portrait {
+    width: 100%; height: 61%; margin-bottom: 3%; border-radius: 1.7cqh;
+    object-fit: cover; object-position: center 29%; background: #ecebee;
+  }
+  .face strong { font-size: 3.48cqh; letter-spacing: -.03em; color: #f1f7ff; font-weight: 800; }
+  .back { justify-content: center; align-items: center; padding-top: 12%; transform: rotateY(180deg); }
+  .back img { width: 57%; height: auto; margin-bottom: 10%; }
+  .back span:last-child { color: #d3e5fa; margin-top: 3%; font-size: 2.1cqh; }
+  .badge-lanyard-hint { position: absolute; inset: auto 0 0; margin: 0; text-align: center; }
+  :global([data-paused]) .drag-hint { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .drag-hint { display: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-paused]) .badge { transition: transform .56s cubic-bezier(.25,.8,.3,1); }
   }
 </style>

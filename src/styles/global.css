@@ -30,7 +30,6 @@
   background: var(--bg);
   color: var(--text);
   font-synthesis: none;
-  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -62,8 +61,7 @@ ul, ol { margin: 0; padding: 0; }
 
 .site-header {
   position: fixed;
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-  backdrop-filter: blur(18px);
+  background: var(--bg);
   inset: 0 0 auto;
   z-index: 20;
   height: 78px;
@@ -219,7 +217,7 @@ html:not(.js) [data-enhanced] { display: none !important; }
 .footer-inner > a:last-child { color: var(--muted); font-size: 12px; font-weight: 700; }
 .footer-inner > a:last-child:hover { color: var(--accent); }
 
-.motion-ready [data-reveal] { opacity: 0; translate: 0 22px; transition: opacity .7s ease, translate .7s ease; }
+.motion-ready [data-reveal] { opacity: 0; translate: 0 12px; transition: opacity .32s ease, translate .32s ease; }
 .motion-ready [data-reveal].is-visible { opacity: 1; translate: 0 0; }
 
 .case-link { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; color: var(--accent); font-weight: 700; }
