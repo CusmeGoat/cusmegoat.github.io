@@ -14,7 +14,7 @@ GitHub Actions al recibir un push en main ────┘
                   └──> GitHub Pages ──> https://cusmegoat.github.io/
 ```
 
-La organización sigue **composición de componentes** y **separación entre datos y presentación**: `profile.ts` contiene los datos profesionales; los componentes deciden cómo mostrarlos. El portafolio incluye el retrato de José Carlos, una franja móvil de tecnologías, habilidades detalladas, casos de proyectos y un selector de tema claro u oscuro. Las animaciones son una mejora progresiva: el contenido permanece disponible sin JavaScript y con la preferencia de movimiento reducido. El tema elegido se guarda en el navegador cuando este permite almacenamiento local.
+El sitio separa los datos de la presentación. `profile.ts` guarda el contenido profesional y los componentes lo presentan. Los proyectos, la trayectoria, la formación y el contacto se pueden consultar sin JavaScript. El tema elegido se guarda en el navegador si el visitante permite el almacenamiento local.
 
 ## Estructura del repositorio
 
@@ -23,7 +23,7 @@ La organización sigue **composición de componentes** y **separación entre dat
 | `src/data/profile.ts` | Datos tipados de perfil, experiencia, habilidades, proyectos, formación y enlaces. |
 | `src/pages/index.astro` | Página principal; reúne las secciones y define la ruta `/`. |
 | `src/layouts/BaseLayout.astro` | Estructura HTML, metadatos y recursos comunes. |
-| `src/components/` | Secciones reutilizables: presentación, franja de tecnologías, perfil, experiencia, habilidades, proyectos, formación y contacto. |
+| `src/components/` | Portada, proyectos, experiencia, formación y contacto. |
 | `src/styles/global.css` | Colores, tipografía, diseño adaptable y reglas de movimiento reducido. |
 | `public/` | Archivos que se copian tal cual al sitio, incluidos el retrato, el icono y el CV público. |
 | `scripts/cv_content.py` | Contenido del CV público, sin datos de contacto privados. |
@@ -36,7 +36,7 @@ La organización sigue **composición de componentes** y **separación entre dat
 
 `dist/` se genera al compilar y no se guarda en Git. GitHub Actions lo vuelve a generar en cada publicación.
 
-La credencial se muestra desde el HTML. `ProfileBadge.astro` y `src/scripts/badge.ts` implementan el giro con teclado o un toque y el balanceo al arrastrar. El navegador anima las transformaciones sin inicializar WebGL. La imagen WebP de la portada conserva las dimensiones del PNG que utiliza el generador del CV. El laboratorio sigue cargando React al entrar en pantalla.
+La credencial se muestra desde el HTML. `ProfileBadge.astro` y `src/scripts/badge.ts` implementan el giro con teclado o un toque y el balanceo al arrastrar. El navegador anima las transformaciones sin inicializar WebGL. La imagen WebP de la portada conserva las dimensiones del PNG que utiliza el generador del CV. React se carga al abrir la arquitectura C4 o el simulador de despliegue.
 
 ## Portada y proyectos interactivos
 
@@ -52,20 +52,15 @@ Los proyectos se pueden compartir por separado. Cada demostración funciona en e
 
 Los textos profesionales están en `src/data/profile.ts`. Las demostraciones se definen en `src/components/ProjectExample.astro`, `src/scripts/showcase.ts` y `src/styles/showcase.css`.
 
-## Recorridos interactivos
+## Detalles opcionales
 
-- La [Visión de búho](https://cusmegoat.github.io/#vision) muestra un ejemplo de uso, la arquitectura y una situación alternativa por proyecto. Las fichas se definen en `src/data/vision.ts` con el identificador del proyecto o `caso-N` según el orden de los casos empresariales.
-- La [terminal](https://cusmegoat.github.io/#terminal) se abre con la tecla `/`. Usa `help` para ver los comandos. Solo consulta información local del portafolio.
-- El [incidente de OpenShift](https://cusmegoat.github.io/#incidente) permite analizar registros ficticios y probar decisiones de diagnóstico. Todo ocurre en el navegador.
-- El modo reclutador personaliza la introducción y destaca las habilidades y los proyectos relacionados con [Backend](https://cusmegoat.github.io/?perfil=backend#reclutador), [Full Stack](https://cusmegoat.github.io/?perfil=fullstack#reclutador) o [DevOps](https://cusmegoat.github.io/?perfil=devops#reclutador). Cada perfil tiene un enlace compartible.
-- La [constelación](https://cusmegoat.github.io/#constelacion) relaciona tecnologías a partir de los proyectos. La [trayectoria](https://cusmegoat.github.io/#experiencia) permite explorar los aprendizajes de cada etapa.
+Todos los visitantes ven el mismo perfil. El menú lleva a [Proyectos](https://cusmegoat.github.io/#proyectos), [Experiencia](https://cusmegoat.github.io/#experiencia) y [Contacto](https://cusmegoat.github.io/#contacto). Los antiguos enlaces por vacante llevan a la portada general.
 
-Los módulos de visión, terminal e incidente se descargan al abrirlos. La constelación y la trayectoria usan controles nativos. Los ejemplos son ilustrativos y omiten información privada.
+Cada proyecto incluye un botón **Cómo funciona** para consultar sus etapas y probar un caso alternativo. Los detalles se definen en `src/data/vision.ts` con el identificador del proyecto o `caso-N` según el orden de los casos de empresa. Se usan datos ficticios.
 
-## Skills de IA y laboratorio
-
-La página presenta las aplicaciones, los casos profesionales y el laboratorio en un único recorrido. La sección [Skills de IA](https://cusmegoat.github.io/#skills) distingue las instrucciones para agentes de IA de los programas de automatización. Los ejemplos son ilustrativos y no incluyen datos de repositorios privados.
-
+- [Automatizaciones y agentes de IA](https://cusmegoat.github.io/#skills) reúne siete ejemplos en una lista desplegable.
+- [Tecnologías por proyecto](https://cusmegoat.github.io/#constelacion) relaciona cada tecnología con los proyectos donde se utilizó.
+- El [incidente de OpenShift](https://cusmegoat.github.io/#incidente) simula el diagnóstico de un HTTP 503 en tres pasos.
 - [Arquitectura C4](https://cusmegoat.github.io/#arquitectura) permite seleccionar niveles y recorrer una consulta con datos ficticios. Los niveles de contexto y contenedores presentan AgroCommunity. Los componentes y clases son ejemplos conceptuales. En el nivel Código se puede probar un ejercicio guiado de ordenación SQL con datos locales. El contenido está en `src/components/Architecture.tsx`.
 - [Simulador DevOps](https://cusmegoat.github.io/#devops) permite desplegar v1.2, simular un HTTP 503 y revertir a v1.1. El estado se gestiona en `src/components/Deployment.tsx` con temporizadores locales. No ejecuta comandos ni se conecta a Jenkins o a OpenShift.
 

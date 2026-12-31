@@ -3,8 +3,6 @@
   --failure: #ffac91;
   --edge: clamp(60px, 6vw, 78px);
   position: relative;
-  padding-block: clamp(28px, 4vw, 56px);
-  border-bottom: 1px solid var(--line);
   background: var(--bg-soft);
 }
 .lab-description { max-width: 78ch; color: var(--muted); line-height: 1.6; margin: 15px 0 0; }
@@ -31,7 +29,6 @@
   content: ''; width: 8px; height: 8px; background: var(--accent); border-radius: 50%;
   box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 10%, transparent);
 }
-.lab-case + .lab-case { margin-top: 24px; }
 .lab-case {
   padding: clamp(18px, 3vw, 34px);
   border-radius: 20px;
@@ -152,8 +149,6 @@
   .lab-quad .lab-station:nth-child(3) .lab-arrow { left: 0; transform: translateX(-100%) rotate(180deg); }
 }
 @media (max-width: 520px) {
-  .lab { padding-block: 16px; }
-  .lab .container { width: calc(100% - 26px); }
   .lab-case { padding: 14px; }
   .lab-heading { gap: 10px; }
   .lab-question { margin: 14px 0 11px; }

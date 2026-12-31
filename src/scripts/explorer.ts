@@ -1,73 +1,85 @@
-const terminal = document.querySelector<HTMLDialogElement>('#terminal')!;
-const vision = document.querySelector<HTMLDialogElement>('#vision')!;
-const incident = document.querySelector<HTMLDetailsElement>('#incidente')!;
+const detail = document.querySelector<HTMLDialogElement>('#vision')!;
+const demo = document.querySelector<HTMLDialogElement>('#demo-dialog')!;
+const panels = Array.from(demo.querySelectorAll<HTMLElement>('[data-demo]'));
 const error = document.querySelector<HTMLElement>('#explorer-error')!;
-let current = 0;
+const incident = document.querySelector<HTMLElement>('#incidente')!;
+let pending = 0;
 
-// Keep the demonstrations and their styles out of the first page load.
-async function openTool(kind: 'terminal' | 'vision', project?: string) {
-  const ticket = ++current;
+function showDemo(panel: HTMLElement) {
+  pending++;
+  detail.close();
+  for (const child of panels) child.hidden = child !== panel;
+  demo.setAttribute('aria-label', panel.querySelector('h2,h3,.title strong')?.textContent || 'Demostración');
+  if (!demo.open) demo.showModal();
+  demo.scrollTop = 0;
+  if (panel.contains(incident) && !incident.hasAttribute('data-started')) {
+    incident.setAttribute('data-started', '');
+    import('./incident').then(({ startIncident }) => startIncident(incident))
+      .catch(() => incident.removeAttribute('data-started')); // The written explanation remains available.
+  }
+}
+
+for (const dialog of [detail, demo]) {
+  dialog.querySelector('[data-dismiss]')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+  });
+}
+demo.addEventListener('close', () => {
+  if (panels.some(panel => '#' + panel.dataset.demo === location.hash)) {
+    history.replaceState(history.state, '', location.pathname + location.search);
+  }
+});
+
+document.addEventListener('click', async event => {
+  if (!(event.target instanceof Element) || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+  const button = event.target.closest('[data-vision]');
+  const card = button?.closest<HTMLElement>('.project-card');
+  const anchor = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+  if (!card && !anchor) return;
+  const ticket = ++pending;
   error.hidden = true;
-  try {
-    if (kind === 'terminal') {
-      const { openTerminal } = await import('./terminal');
-      if (ticket === current) openTerminal(terminal);
-    } else {
+  if (card) {
+    try {
       const { openVision } = await import('./vision');
-      if (ticket === current) openVision(project);
+      if (pending === ticket) openVision(card);
+    } catch {
+      if (pending !== ticket) return;
+      error.textContent = 'No se pudo cargar el detalle. Revisa tu conexión e inténtalo otra vez.';
+      error.hidden = false;
     }
-  } catch {
-    if (ticket !== current) return;
-    error.textContent = 'No se pudo abrir esta vista. Revisa la conexión y vuelve a intentarlo.';
-    error.hidden = false;
+  } else if (anchor) {
+    const panel = panels.find(child => '#' + child.dataset.demo === anchor.hash);
+    if (panel) {
+      event.preventDefault();
+      showDemo(panel);
+    } else if (demo.open) demo.close();
   }
-}
-
-async function loadChallenge() {
-  if (!incident.open) return;
-  incident.removeEventListener('toggle', loadChallenge);
-  try {
-    const { startIncident } = await import('./incident');
-    startIncident(incident);
-  } catch {
-    // The example and its written diagnosis remain readable offline.
-    incident.addEventListener('toggle', loadChallenge);
-  }
-}
-incident.addEventListener('toggle', loadChallenge);
-loadChallenge();
+});
 
 function route() {
-  const hash = location.hash;
-  current++;
-  if (hash !== '#terminal' && terminal.open) terminal.close();
-  if (hash !== '#vision' && vision.open) vision.close();
-  if (hash === '#incidente') incident.open = true;
-  if (hash === '#terminal' || hash === '#vision') openTool(hash === '#terminal' ? 'terminal' : 'vision');
-}
-
-document.addEventListener('click', event => {
-  if (!(event.target instanceof Element) || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-  const trigger = event.target.closest<HTMLElement>('[data-vision],a[href^="#"]');
-  if (!trigger) return;
-  const href = trigger.getAttribute('href');
-  if (href === '#incidente') incident.open = true;
-  if (href === '#vision' || href === '#terminal' || trigger.dataset.vision) {
-    event.preventDefault();
-    openTool(href === '#terminal' ? 'terminal' : 'vision', trigger.dataset.vision);
+  pending++;
+  const hash = location.hash.slice(1);
+  const panel = panels.find(child => child.dataset.demo === hash);
+  if (panel) return showDemo(panel);
+  demo.close();
+  detail.close();
+  const more = document.querySelector<HTMLDetailsElement>('#skills')!;
+  if (hash && more.contains(document.getElementById(hash))) more.open = true;
+  // Old shared URLs always lead to the same public profile.
+  const aliases: Record<string, string> = {
+    perfil: 'inicio', reclutador: 'inicio', terminal: 'inicio',
+    laboratorio: 'proyectos', vision: 'agrocommunity',
+  };
+  const url = new URL(location.href);
+  if (url.searchParams.has('perfil') || Object.hasOwn(aliases, hash)) {
+    url.searchParams.delete('perfil');
+    if (Object.hasOwn(aliases, hash)) url.hash = aliases[hash];
+    history.replaceState(history.state, '', url);
+    document.getElementById(url.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
   }
-});
-document.addEventListener('keydown', event => {
-  if (event.key !== '/' || event.repeat || event.metaKey || event.ctrlKey || event.altKey || event.isComposing ||
-    terminal.open || vision.open || (event.target instanceof HTMLElement && (event.target.isContentEditable ||
-    event.target.matches('input,textarea,select')))) return;
-  event.preventDefault();
-  openTool('terminal');
-});
-for (const dialog of [terminal, vision]) {
-  dialog.addEventListener('close', () => {
-    if (location.hash === '#' + dialog.id) history.replaceState(history.state, '', location.pathname + location.search);
-  });
 }
 window.addEventListener('hashchange', route);
 route();

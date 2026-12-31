@@ -1,4 +1,4 @@
-export function startIncident(root: HTMLDetailsElement) {
+export function startIncident(root: HTMLElement) {
   const panel = root.querySelector<HTMLElement>('[data-challenge]')!;
   const logs = root.querySelector<HTMLElement>('[data-logs]')!;
   const title = panel.querySelector('h3')!;

@@ -1,119 +1,45 @@
 ---
 import { profile } from '../data/profile';
-import SectionIntro from './SectionIntro.astro';
-
-const milestones: Record<string, { label: string; tools: string[]; lesson: string }> = {
-  'Asistente en desarrollo y soporte técnico': {
-    label: 'Soporte',
-    tools: ['Outlook', 'Zimbra'],
-    lesson: 'Al configurar el correo de un usuario, aprendí a cuidar tanto el acceso a su cuenta como el respaldo de sus archivos.',
-  },
-  'Pasante desarrollador': {
-    label: 'Desarrollo',
-    tools: ['PL/SQL', 'Postman', 'Jenkins', 'SonarQube', 'OpenShift 4'],
-    lesson: 'Aprendí a probar la API por separado para distinguir un problema del servicio de uno de la interfaz.',
-  },
-  'Desarrollador full stack / Ingeniero de proyectos': {
-    label: 'Full Stack y DevOps',
-    tools: ['Angular', 'Spring Boot', 'Oracle', 'MongoDB', 'Jenkins', 'OpenShift 4'],
-    lesson: 'Al migrar aplicaciones a OpenShift, aprendí a revisar las diferencias entre ambientes y a comprobar el estado del servicio después de cada despliegue.',
-  },
-};
-const journey = [...profile.experience].reverse();
+import EducationSection from './EducationSection.astro';
+import CapabilitiesSection from './CapabilitiesSection.astro';
 ---
 
-<section id="experiencia" class="section experience-section">
-  <div class="container">
-    <SectionIntro number="04" eyebrow="TRAYECTORIA" title="Experiencia profesional." description="Del soporte técnico al despliegue en producción. Elige una etapa para ver qué hice y qué aprendí." />
-    <fieldset>
-      <legend>Etapas de mi trayectoria profesional</legend>
-      <div class="journey" style={`--count: ${journey.length}`}>
-        {journey.map((item, index) => {
-          const id = `etapa-${index + 1}`;
-          const milestone = milestones[item.role];
-          return (
-            <div class="journey-entry" style={`--step: ${index + 1}`}>
-              <input type="radio" name="trayectoria" id={id} aria-controls={`${id}-contenido`} checked={index === journey.length - 1} />
-              <label class="journey-stop" for={id}>
-                <span>{item.period.split(' — ')[0]}</span>
-                <strong>{milestone?.label ?? item.role}</strong>
-                <small>{item.organization}</small>
-              </label>
-              <article id={`${id}-contenido`} class="journey-panel" aria-labelledby={`${id}-cargo`}>
-                <div class="job-meta"><strong>{item.organization}</strong><span>{item.period}</span>{item.type && <span>{item.type}</span>}</div>
-                <h3 id={`${id}-cargo`}>{item.role}</h3>
-                <p class="job-summary">{item.summary}</p>
-                <ul class="job-tasks">{item.highlights.map(highlight => <li>{highlight}</li>)}</ul>
-                {milestone && (
-                  <>
-                    <ul class="tech-list" aria-label="Herramientas y tecnologías">{milestone.tools.map(tool => <li>{tool}</li>)}</ul>
-                    <p class="job-lesson"><strong>Lo que aprendí</strong>{milestone.lesson}</p>
-                  </>
-                )}
-              </article>
-            </div>
-          );
-        })}
-      </div>
-    </fieldset>
+<section id="experiencia" class="section experience-section" aria-labelledby="experience-title">
+  <div class="container background-grid">
+    <div>
+      <h2 class="section-title" id="experience-title">Experiencia</h2>
+      <ol>
+        {profile.experience.map(job => (
+          <li>
+            <div class="meta"><strong>{job.organization}</strong><span>{job.period}</span></div>
+            <h3>{job.role}</h3>
+            <p>{job.type && <span>{job.type}. </span>}{job.summary}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="qualifications">
+      <EducationSection />
+      <CapabilitiesSection />
+    </div>
   </div>
 </section>
 
 <style>
-  fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
-  legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .journey { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 2.65fr); grid-template-rows: repeat(var(--count), 1fr); column-gap: clamp(20px, 4vw, 56px); }
-  .journey-entry { display: contents; }
-  input, .journey-stop { grid-column: 1; grid-row: var(--step); }
-  input { align-self: center; margin: 0 0 0 7px; width: 16px; height: 16px; accent-color: var(--accent); z-index: 1; cursor: pointer; }
-  .journey-stop {
-    position: relative; display: flex; flex-direction: column; justify-content: center; gap: 5px;
-    padding: 17px 0 17px 42px; color: var(--muted); cursor: pointer;
-  }
-  .journey-stop::before { content: ''; position: absolute; left: 14px; top: 0; bottom: 0; width: 2px; background: var(--line-strong); }
-  .journey-entry:first-child label::before { top: 50%; }
-  .journey-entry:last-child label::before { bottom: 50%; }
-  .journey-stop span { font-size: .78rem; font-weight: 650; letter-spacing: .04em; }
-  .journey-stop strong { font: 600 clamp(18px, 1.7vw, 23px)/1.2 'Space Grotesk', sans-serif; letter-spacing: -.04em; }
-  .journey-stop small { font-size: .85rem; }
-  input:checked + label strong, label:hover strong { color: var(--accent); }
-  input:checked + label { color: var(--text); }
-  input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 10px; }
-  .journey-panel {
-    grid-area: 1 / 2 / -1 / -1; display: none; padding: clamp(20px, 3.1vw, 38px);
-    border-radius: 19px; border: 1px solid var(--line-strong); background: var(--surface);
-    background-image: radial-gradient(ellipse at top right, color-mix(in srgb, var(--accent) 10%, transparent), transparent 62%);
-  }
-  input:checked ~ .journey-panel { display: block; }
-  .job-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: .84rem; }
-  .job-meta strong, .job-lesson strong { color: var(--accent); }
-  h3 { margin: 15px 0 8px; font-size: clamp(22px, 2.3vw, 30px); line-height: 1.18; letter-spacing: -.04em; }
-  .job-summary, .job-meta span, .job-tasks { color: var(--muted); }
-  .job-summary, .job-tasks, .job-lesson { font-size: .94rem; line-height: 1.55; }
-  .job-summary { margin-bottom: 16px; }
-  .job-tasks { padding-left: 1.2em; list-style-type: disc; }
-  .job-tasks li::marker { color: var(--accent); }
-  .job-tasks li + li { margin-top: 6px; }
-  .tech-list { margin-top: 18px; }
-  .tech-list li { font-size: .78rem; }
-  .job-lesson { border-top: 1px solid var(--line); margin: 22px 0 0; padding-top: 16px; }
-  .job-lesson strong { display: block; margin-bottom: 4px; font-size: .83rem; }
-  @media (max-width: 760px) {
-    .journey { grid-template-columns: repeat(var(--count), minmax(0, 1fr)); grid-template-rows: auto auto; gap: 16px 0; }
-    input, .journey-stop { grid-column: var(--step); grid-row: 1; }
-    input { justify-self: center; align-self: start; margin: 5px 0 0; }
-    .journey-stop { align-items: center; justify-content: start; text-align: center; padding: 32px 3px 4px; gap: 4px; }
-    .journey-stop::before { top: 12px; bottom: auto; left: 0; right: 0; width: auto; height: 2px; }
-    .journey-entry:first-child label::before { top: 12px; left: 50%; }
-    .journey-entry:last-child label::before { bottom: auto; right: 50%; }
-    .journey-stop strong { font-size: clamp(14px, 3.5vw, 17px); text-wrap: balance; }
-    .journey-stop span { font-size: .74rem; letter-spacing: 0; }
-    .journey-stop small { display: none; }
-    .journey-panel { grid-area: 2 / 1 / 3 / -1; }
-  }
-  @media print {
-    .journey, .journey-panel { display: block; }
-    input, .journey-stop { display: none; }
-    .journey-panel { break-inside: avoid; margin-bottom: 16px; }
+  .background-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(48px, 7vw, 108px); }
+  ol { list-style: none; }
+  li { position: relative; padding: 0 0 30px 28px; }
+  li:last-child { padding-bottom: 0; }
+  li:not(:last-child)::before { content: ''; position: absolute; top: 10px; bottom: -10px; left: 5px; border-left: 1px solid var(--line-strong); }
+  li::after { content: ''; position: absolute; left: 0; top: 5px; box-sizing: border-box; width: 11px; height: 11px; border: 2px solid var(--accent-dark); border-radius: 50%; background: var(--bg-soft); }
+  li:first-child::after { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb,var(--accent) 10%,transparent); }
+  .meta { display: flex; align-items: baseline; gap: 4px 16px; flex-wrap: wrap; font-size: .87rem; color: var(--muted); }
+  .meta strong { color: var(--accent); }
+  h3 { font-size: clamp(18px,1.58vw,21px); letter-spacing: -.03em; line-height: 1.25; margin: 7px 0; text-wrap: pretty; }
+  p { color: var(--muted); font-size: .96rem; margin: 0; max-width: 62ch; line-height: 1.56; }
+  .qualifications { min-width: 0; }
+  @media (max-width: 850px) {
+    .background-grid { grid-template-columns: minmax(0,1fr); gap: 40px; }
+    li { padding-left: 22px; }
   }
 </style>

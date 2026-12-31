@@ -3,14 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import Hero from '../components/Hero.astro';
 import StackMarquee from '../components/StackMarquee.astro';
-import Recruiter from '../components/Recruiter.astro';
 import Lab from '../components/Lab.astro';
-import ProfileSection from '../components/ProfileSection.astro';
+import ProjectDetails from '../components/ProjectDetails.astro';
 import ExperienceSection from '../components/ExperienceSection.astro';
-import CapabilitiesSection from '../components/CapabilitiesSection.astro';
 import ProjectsSection from '../components/ProjectsSection.astro';
-import AutomationSection from '../components/AutomationSection.astro';
-import EducationSection from '../components/EducationSection.astro';
 import ContactSection from '../components/ContactSection.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 ---
@@ -23,19 +19,13 @@ import SiteFooter from '../components/SiteFooter.astro';
   <Hero />
   <StackMarquee />
   <main id="contenido">
-    <Recruiter />
     <ProjectsSection />
-    <AutomationSection />
-    <ProfileSection />
     <ExperienceSection />
-    <Lab />
-    <CapabilitiesSection />
-    <EducationSection />
     <ContactSection />
   </main>
   <SiteFooter />
-  <dialog id="vision" class="explorer-dialog"></dialog>
-  <dialog id="terminal" class="explorer-dialog" aria-label="Terminal del portafolio"></dialog>
+  <ProjectDetails />
+  <Lab />
   <p id="explorer-error" role="alert" hidden></p>
   <script>
     import '../scripts/explorer';

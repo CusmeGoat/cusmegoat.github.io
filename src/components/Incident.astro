@@ -1,16 +1,15 @@
 ---
-import { FiActivity, FiChevronDown, FiRotateCcw } from 'react-icons/fi';
+import { FiActivity, FiRotateCcw } from 'react-icons/fi';
 ---
 
-<details id="incidente" class="lab-case">
-  <summary>
+<article id="incidente" class="lab-case">
+  <header>
     <span class="signal"><FiActivity aria-hidden="true" /></span>
     <span class="title">
       <span class="lab-kicker">Simulación · OpenShift 4</span>
       <strong>Incidente en producción</strong>
     </span>
-    <span class="action"><span class="enter">Resolver el caso</span><span class="exit">Cerrar el caso</span><FiChevronDown aria-hidden="true" /></span>
-  </summary>
+  </header>
   <p class="lab-description">Tras una actualización, el catálogo dejó de responder. Analiza los registros de este servicio ficticio y recupera el acceso en tres decisiones.</p>
   <div class="console">
     <div class="bar">
@@ -42,27 +41,22 @@ import { FiActivity, FiChevronDown, FiRotateCcw } from 'react-icons/fi';
       <p></p>
     </details>
   </div>
-</details>
-
+</article>
 
 <style>
   #incidente { --signal: var(--failure); }
   #incidente[data-restored] { --signal: var(--success); }
   summary { cursor: pointer; }
-  #incidente > summary, .bar, .prompt, .action, .reset {
+  #incidente > header, .bar, .prompt, .reset {
     display: flex; align-items: center; flex-wrap: wrap; gap: 12px;
   }
-  #incidente > summary { list-style: none; }
-  #incidente > summary::-webkit-details-marker { display: none; }
   .signal {
     display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px;
     color: var(--signal); background: color-mix(in srgb, var(--signal) 11%, var(--surface)); font-size: 25px;
   }
   .title { flex: 1 1 240px; }
   .title strong { display: block; margin-top: 5px; font: 700 clamp(1.45rem,3.6vw,2.2rem)/1.1 'Space Grotesk',sans-serif; letter-spacing: -.045em; }
-  .action, .reset { min-height: 44px; color: var(--accent); gap: 8px; font-weight: 650; font-size: .9rem; }
-  #incidente[open] .enter, #incidente:not([open]) .exit { display: none; }
-  #incidente[open] .action :global(svg) { transform: rotate(180deg); }
+  .reset { min-height: 44px; color: var(--accent); gap: 8px; font-weight: 650; font-size: .9rem; }
   .console { margin-top: 18px; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 13px; }
   .bar, .prompt { justify-content: space-between; }
   .bar { padding: 12px 18px; font: 600 .8rem ui-monospace,monospace; color: var(--muted); border-bottom: 1px solid var(--line); }
@@ -93,6 +87,6 @@ import { FiActivity, FiChevronDown, FiRotateCcw } from 'react-icons/fi';
     .title { flex-basis: 170px; }
     .prompt { gap: 4px; }
     .lab-kicker { letter-spacing: .06em; font-size: .67rem; }
-    #incidente > summary { gap: 8px; }
+    #incidente > header { gap: 8px; }
   }
 </style>

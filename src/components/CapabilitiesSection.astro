@@ -1,40 +1,26 @@
 ---
 import { profile } from '../data/profile';
-import Constellation from './Constellation.astro';
-import SectionIntro from './SectionIntro.astro';
-import { FiCode, FiDatabase, FiGitBranch, FiSmartphone } from 'react-icons/fi';
-const symbols = [FiCode, FiDatabase, FiGitBranch, FiSmartphone];
+import { FiArrowUpRight } from 'react-icons/fi';
 ---
 
-<section id="capacidades" class="section capabilities-section">
-  <div class="container">
-    <SectionIntro number="06" eyebrow="HABILIDADES" title="De la idea a producción." description="Qué hago en cada etapa y con qué herramientas he trabajado." />
-    <Constellation />
-    <div class="capability-grid">
-      {profile.capabilities.map((capability, i) => {
-        const Icon = symbols[i] ?? FiCode;
-        return (
-          <article class="capability-card" data-reveal data-spotlight>
-            <div class="skill-icon" aria-hidden="true"><Icon /></div>
-            <h3>{capability.title}</h3>
-            <p>{capability.description}</p>
-            <ul class="capability-details" aria-label={`Actividades de ${capability.title}`}>
-              {capability.details.map((detail) => <li>{detail}</li>)}
-            </ul>
-            <ul class="tech-list" aria-label={`Tecnologías de ${capability.title}`}>
-              {capability.technologies.map((technology) => <li>{technology}</li>)}
-            </ul>
-          </article>
-        );
-      })}
-    </div>
-    <div class="language-strip" data-reveal>
-      <span>Lenguajes con los que he trabajado</span>
-      <div>{profile.languages.map((language) => <span>{language}</span>)}</div>
-    </div>
-    <details class="work-projects">
-      <summary>Ver todas las tecnologías que he usado o estudiado</summary>
-      <ul class="tech-list">{profile.stack.map((name) => <li>{name}</li>)}</ul>
-    </details>
-  </div>
+<section id="capacidades" aria-labelledby="skills-title">
+  <h2 id="skills-title">Tecnologías</h2>
+  <dl>
+    {profile.capabilities.map(group => (
+      <div><dt>{group.title}</dt><dd>{group.technologies.join(', ')}</dd></div>
+    ))}
+  </dl>
+  <a class="case-link" href="#constelacion" data-enhanced aria-haspopup="dialog">
+    Ver tecnologías por proyecto <FiArrowUpRight aria-hidden="true" />
+  </a>
 </section>
+
+<style>
+  section { margin-top: 23px; padding-top: 25px; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.45rem; letter-spacing: -.04em; margin-bottom: 16px; }
+  dl { display: grid; gap: 12px; margin: 0 0 6px; }
+  dl div { display: grid; grid-template-columns: 6em 1fr; gap: 10px; font-size: .92rem; line-height: 1.5; }
+  dt { font-weight: 650; }
+  dd { margin: 0; color: var(--muted); }
+  a { font-size: .9rem; }
+</style>

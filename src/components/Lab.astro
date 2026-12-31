@@ -2,19 +2,29 @@
 import Architecture from './Architecture';
 import Incident from './Incident.astro';
 import Deployment from './Deployment';
-import SectionIntro from './SectionIntro.astro';
+import Constellation from './Constellation.astro';
 import '../styles/lab.css';
 ---
 
-<section class="section lab" id="laboratorio">
-  <div class="container">
-    <SectionIntro number="05" eyebrow="LABORATORIO" title="Cómo funciona por dentro." description="Resuelve un incidente en OpenShift, explora la búsqueda de AgroCommunity o simula el despliegue de una nueva versión." />
-    <Incident />
-    <div class="lab-case" id="arquitectura">
-      <Architecture client:visible />
-    </div>
-    <div class="lab-case" id="devops">
-      <Deployment client:visible />
-    </div>
+<dialog class="explorer-dialog" id="demo-dialog" aria-label="Demostración">
+  <div class="demo-toolbar">
+    <button type="button" data-dismiss autofocus>Cerrar <span aria-hidden="true">×</span></button>
   </div>
-</section>
+  <div data-demo="arquitectura" class="lab" hidden>
+    <div class="lab-case" id="arquitectura"><Architecture client:visible /></div>
+  </div>
+  <div data-demo="devops" class="lab" hidden>
+    <div class="lab-case" id="devops"><Deployment client:visible /></div>
+  </div>
+  <div data-demo="incidente" class="lab" hidden><Incident /></div>
+  <div data-demo="constelacion" hidden><Constellation /></div>
+</dialog>
+
+<style>
+  #demo-dialog { width: 1080px; }
+  .demo-toolbar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: end; background: var(--bg-soft); padding: 4px 14px; }
+  button { display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; font-size: .88rem; min-height: 44px; background: transparent; color: var(--text); border: 0; }
+  button span { color: var(--accent); font-size: 1.55rem; }
+  [data-demo] { padding: 0; border: 0; }
+  [data-demo] :global(.lab-case), [data-demo] :global(#constelacion) { margin: 0; border: 0; border-radius: 0; }
+</style>
