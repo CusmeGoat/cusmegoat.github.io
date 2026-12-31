@@ -1,12 +1,15 @@
 ---
 import type { FeaturedProject } from '../data/profile';
+import { paths } from '../data/vision';
 import ProjectExample from './ProjectExample.astro';
-import { FiArrowUpRight } from 'react-icons/fi';
+import { FiEye, FiArrowUpRight } from 'react-icons/fi';
 
 interface Props {
   project: FeaturedProject;
+  anchor?: string;
 }
-const { project } = Astro.props;
+const { project, anchor = project.example } = Astro.props;
+if (!anchor || !paths[anchor]) throw new Error(`Falta la visión de búho para ${project.title}`);
 const links = {
   agrocommunity: { href: '#arquitectura', text: 'Ver arquitectura C4' },
   documentacion: { href: '#devops', text: 'Simular despliegue' },
@@ -16,7 +19,7 @@ const action = project.example && links[project.example];
 const Tag = project.example ? 'h3' : 'h4';
 ---
 
-<article class:list={['project-card', { 'project-live': project.example }]} id={project.example} data-spotlight>
+<article class:list={['project-card', { 'project-live': project.example }]} id={anchor} data-spotlight>
   <header class="project-intro">
     <p class="project-card-head">{project.category}</p>
     <Tag>{project.title}</Tag>
@@ -26,7 +29,13 @@ const Tag = project.example ? 'h3' : 'h4';
   <ul class="project-technologies" aria-label={`Tecnologías de ${project.title}`}>
     {project.technologies.map((technology) => <li>{technology}</li>)}
   </ul>
-  {action && <a class="case-link" href={action.href} target={action.href.startsWith('https:') ? '_blank' : undefined} rel="noopener noreferrer">
-    {action.text} <FiArrowUpRight aria-hidden="true" />
-  </a>}
+  <div class="project-actions">
+    <button type="button" class="inspect-project" data-vision={anchor} aria-haspopup="dialog" data-enhanced aria-label={`Visión de búho de ${project.title}`}>
+      <FiEye aria-hidden="true" /> Visión de búho
+    </button>
+    {anchor === 'caso-5' && <a class="case-link" href="#incidente">Resolver el 503 <FiArrowUpRight aria-hidden="true" /></a>}
+    {action && <a class="case-link" href={action.href} target={action.href.startsWith('https:') ? '_blank' : undefined} rel="noopener noreferrer">
+      {action.text} <FiArrowUpRight aria-hidden="true" />
+    </a>}
+  </div>
 </article>

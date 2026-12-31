@@ -13,7 +13,13 @@
 }
 .project-live .project-technologies { padding: 19px 22px 8px; margin: 0; border-top: none; align-content: start; }
 .project-card .project-technologies li { font-size: .76rem; font-weight: 550; color: var(--muted); background: var(--surface); border-color: var(--line); }
-.project-live .case-link { margin: 0 22px 14px; font-size: .92rem; justify-self: start; }
+.project-actions { display: flex; gap: 4px 14px; flex-wrap: wrap; align-items: center; margin-top: 13px; }
+.project-live .project-actions { margin: 5px 22px 18px; }
+.project-actions .case-link { font-size: .85rem; }
+.inspect-project { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 8px 12px; cursor: pointer; color: var(--text); font-size: .85rem; font-weight: 650; border-radius: 10px; background: var(--surface-raised); border: 1px solid var(--line-strong); }
+.inspect-project svg { color: var(--accent); font-size: 18px; }
+.inspect-project:hover, .project-card:target { border-color: var(--accent); }
+.project-card:target { box-shadow: inset 0 0 0 1px var(--accent); }
 .work-heading { margin-top: 48px; }
 .work-heading h3 { margin-bottom: 8px; font-size: clamp(24px,2.4vw,32px); letter-spacing: -.04em; }
 .work-heading p { margin-bottom: 22px; color: var(--muted); line-height: 1.5; }
@@ -30,11 +36,8 @@
 :root:not([data-paused]) [data-spotlight]:hover::before { opacity: 1; }
 .skill-icon { display: grid; place-items: center; width: 43px; height: 43px; border: 1px solid var(--line-strong); border-radius: 14px; font-size: 21px; color: var(--accent); margin-bottom: 22px; background: var(--surface-raised); }
 .capability-card:nth-child(2) .skill-icon, .capability-card:nth-child(3) .skill-icon { color: var(--violet); }
-.capability-card p, .timeline-card li { font-size: .94rem; }
+.capability-card p { font-size: .94rem; }
 .capability-grid .tech-list li, .work-projects .tech-list li { font-size: .78rem; }
-.timeline-card { transition: border-color .25s; }
-.timeline-item:hover .timeline-card { border-color: var(--accent-dark); }
-.timeline-item:hover .timeline-marker { box-shadow: 0 0 0 6px var(--line),0 0 20px var(--accent); }
 [data-theme="light"] .project-card.project-live { background: var(--surface); }
 
 /* A different, functional mini-interface for each case. */
@@ -115,14 +118,14 @@
   .project-live .demo { grid-area: 1 / 2 / 4 / 3; }
   .project-live .project-intro { align-self: end; padding: 26px 22px 0; }
   .project-live .project-technologies { padding-inline: 22px; }
-  .project-live .case-link { align-self: start; }
+  .project-live .project-actions { align-self: start; }
   .projects-section .projects-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width:700px) {
   .project-card.project-live { display: flex; }
   .project-live .project-intro { align-self: stretch; padding: 23px 19px 19px; }
   .project-live .project-technologies { padding-inline: 19px; }
-  .project-live .case-link { margin-inline: 19px; }
+  .project-live .project-actions { margin-inline: 19px; }
   .project-live h3 { font-size: clamp(24px,7vw,30px); }
   .projects-section .projects-grid { grid-template-columns: 1fr; }
   .projects-grid article { padding: 19px; }

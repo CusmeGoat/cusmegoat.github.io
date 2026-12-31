@@ -52,6 +52,16 @@ Los proyectos se pueden compartir por separado. Cada demostración funciona en e
 
 Los textos profesionales están en `src/data/profile.ts`. Las demostraciones se definen en `src/components/ProjectExample.astro`, `src/scripts/showcase.ts` y `src/styles/showcase.css`.
 
+## Recorridos interactivos
+
+- La [Visión de búho](https://cusmegoat.github.io/#vision) muestra un ejemplo de uso, la arquitectura y una situación alternativa por proyecto. Las fichas se definen en `src/data/vision.ts` con el identificador del proyecto o `caso-N` según el orden de los casos empresariales.
+- La [terminal](https://cusmegoat.github.io/#terminal) se abre con la tecla `/`. Usa `help` para ver los comandos. Solo consulta información local del portafolio.
+- El [incidente de OpenShift](https://cusmegoat.github.io/#incidente) permite analizar registros ficticios y probar decisiones de diagnóstico. Todo ocurre en el navegador.
+- El modo reclutador personaliza la introducción y destaca las habilidades y los proyectos relacionados con [Backend](https://cusmegoat.github.io/?perfil=backend#reclutador), [Full Stack](https://cusmegoat.github.io/?perfil=fullstack#reclutador) o [DevOps](https://cusmegoat.github.io/?perfil=devops#reclutador). Cada perfil tiene un enlace compartible.
+- La [constelación](https://cusmegoat.github.io/#constelacion) relaciona tecnologías a partir de los proyectos. La [trayectoria](https://cusmegoat.github.io/#experiencia) permite explorar los aprendizajes de cada etapa.
+
+Los módulos de visión, terminal e incidente se descargan al abrirlos. La constelación y la trayectoria usan controles nativos. Los ejemplos son ilustrativos y omiten información privada.
+
 ## Skills de IA y laboratorio
 
 La página presenta las aplicaciones, los casos profesionales y el laboratorio en un único recorrido. La sección [Skills de IA](https://cusmegoat.github.io/#skills) distingue las instrucciones para agentes de IA de los programas de automatización. Los ejemplos son ilustrativos y no incluyen datos de repositorios privados.

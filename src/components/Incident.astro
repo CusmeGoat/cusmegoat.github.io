@@ -1,0 +1,98 @@
+---
+import { FiActivity, FiChevronDown, FiRotateCcw } from 'react-icons/fi';
+---
+
+<details id="incidente" class="lab-case">
+  <summary>
+    <span class="signal"><FiActivity aria-hidden="true" /></span>
+    <span class="title">
+      <span class="lab-kicker">Simulación · OpenShift 4</span>
+      <strong>Incidente en producción</strong>
+    </span>
+    <span class="action"><span class="enter">Resolver el caso</span><span class="exit">Cerrar el caso</span><FiChevronDown aria-hidden="true" /></span>
+  </summary>
+  <p class="lab-description">Tras una actualización, el catálogo dejó de responder. Analiza los registros de este servicio ficticio y recupera el acceso en tres decisiones.</p>
+  <div class="console">
+    <div class="bar">
+      <span>catálogo / registros</span>
+      <strong data-http>HTTP 503</strong>
+    </div>
+    <pre id="incident-logs" data-logs>09:41:02  GET /catalogo  →  503
+09:41:03  Route  →  Service catalogo
+09:41:04  Pods   →  2/2 Ready</pre>
+  </div>
+  <details data-analysis>
+    <summary>Ver análisis del caso</summary>
+    <p>Los dos pods están listos, pero el Service busca la etiqueta <code>app=catalogo-v1</code> y ambos tienen <code>app=catalogo</code>. Al corregir el selector del Service en el manifiesto, aparecen dos destinos y la ruta vuelve a responder con HTTP 200.</p>
+  </details>
+  <div data-challenge hidden>
+    <div class="prompt">
+      <span class="lab-kicker" data-step></span>
+      <button type="button" class="reset" data-restart><FiRotateCcw aria-hidden="true" /> Reiniciar caso</button>
+    </div>
+    <h3 tabindex="-1" aria-describedby="incident-logs"></h3>
+    <div class="choices">
+      {['A', 'B', 'C'].map(letter =>
+        <button type="button" data-choice={letter}><span aria-hidden="true">{letter}</span><span></span></button>
+      )}
+    </div>
+    <p role="status" aria-atomic="true"></p>
+    <details data-hint>
+      <summary>Ver pista</summary>
+      <p></p>
+    </details>
+  </div>
+</details>
+
+
+<style>
+  #incidente { --signal: var(--failure); }
+  #incidente[data-restored] { --signal: var(--success); }
+  summary { cursor: pointer; }
+  #incidente > summary, .bar, .prompt, .action, .reset {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  #incidente > summary { list-style: none; }
+  #incidente > summary::-webkit-details-marker { display: none; }
+  .signal {
+    display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px;
+    color: var(--signal); background: color-mix(in srgb, var(--signal) 11%, var(--surface)); font-size: 25px;
+  }
+  .title { flex: 1 1 240px; }
+  .title strong { display: block; margin-top: 5px; font: 700 clamp(1.45rem,3.6vw,2.2rem)/1.1 'Space Grotesk',sans-serif; letter-spacing: -.045em; }
+  .action, .reset { min-height: 44px; color: var(--accent); gap: 8px; font-weight: 650; font-size: .9rem; }
+  #incidente[open] .enter, #incidente:not([open]) .exit { display: none; }
+  #incidente[open] .action :global(svg) { transform: rotate(180deg); }
+  .console { margin-top: 18px; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 13px; }
+  .bar, .prompt { justify-content: space-between; }
+  .bar { padding: 12px 18px; font: 600 .8rem ui-monospace,monospace; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .bar strong { color: var(--signal); }
+  pre { margin: 0; padding: 16px 18px; color: var(--text); font: .88rem/1.75 ui-monospace,monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .prompt { margin-top: 12px; }
+  .reset { padding: 0; background: none; border: 0; }
+  h3 { margin: 5px 0 14px; font-size: 1.14rem; line-height: 1.4; scroll-margin-top: 150px; }
+  .choices:not([hidden]) { display: grid; gap: 10px; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .choices button {
+    display: flex; align-items: center; gap: 12px; padding: 14px; text-align: left;
+    color: var(--text); background: var(--bg-soft); border: 1px solid var(--line-strong); border-radius: 12px; line-height: 1.45;
+  }
+  .choices button span:first-child { color: var(--accent); font: 600 .85rem ui-monospace,monospace; }
+  .choices button:hover, .choices button:focus-visible { border-color: var(--accent); background: var(--surface-raised); }
+  .choices button[data-missed] { border-color: var(--failure); }
+  [role="status"]:not(:empty), #incidente details p {
+    margin: 14px 0 0; line-height: 1.55; color: var(--muted); font-size: .94rem; max-width: 80ch;
+  }
+  [role="status"] { margin: 0; }
+  [role="status"]:not(:empty) { padding-left: 14px; border-left: 2px solid var(--signal); }
+  #incidente details summary { padding: 12px 0; color: var(--accent); font-size: .88rem; font-weight: 650; }
+  #incidente details p { margin: 0; }
+  @media (max-width: 770px) {
+    .choices:not([hidden]) { grid-template-columns: 1fr; }
+    .choices button { padding: 12px; }
+    .bar, pre { padding: 12px; font-size: .78rem; }
+    .title { flex-basis: 170px; }
+    .prompt { gap: 4px; }
+    .lab-kicker { letter-spacing: .06em; font-size: .67rem; }
+    #incidente > summary { gap: 8px; }
+  }
+</style>

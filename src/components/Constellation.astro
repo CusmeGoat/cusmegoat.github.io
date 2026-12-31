@@ -1,0 +1,147 @@
+---
+import { profile } from '../data/profile';
+
+// Coordinates stay fixed. All links and project counts come from the portfolio.
+const positions: [string, number, number][] = [
+  ['React Native', 18, 10], ['PostgreSQL', 49, 15], ['Oracle', 80, 9],
+  ['Node.js', 22, 34], ['TypeScript', 51, 38], ['Angular', 84, 33],
+  ['Python', 15, 59], ['OpenShift 4', 45, 62], ['Java', 77, 56],
+  ['Jenkins', 21, 84], ['Docker', 51, 86], ['Spring Boot', 83, 82],
+];
+const projects = [
+  ...profile.projects.map(p => ({ ...p, anchor: p.example })),
+  ...profile.workProjects.map((p, i) => ({ ...p, anchor: p.example || `caso-${i + 1}` })),
+];
+const aliases: Record<string, string> = { 'Java 17': 'Java', 'Oracle SQL': 'Oracle' };
+const stars = positions.map(([name, x, y]) => ({
+  name, x, y,
+  cases: projects.flatMap((p, i) => p.technologies.some(t => (aliases[t] ?? t) === name) ? [i] : []),
+})).filter(star => star.cases.length);
+const selected = stars.find(s => s.name === 'TypeScript') ?? stars[0];
+const lines = stars.map(star => stars
+  .filter(other => other !== star && other.cases.some(i => star.cases.includes(i)))
+  .map(other => `M${star.x} ${star.y}L${other.x} ${other.y}`).join(''));
+---
+
+<section id="constelacion" aria-labelledby="stars-title">
+  <div class="sky" data-enhanced>
+    <h3 id="stars-title">Constelación tecnológica</h3>
+    <p id="stars-intro">Elige una estrella. Las líneas unen tecnologías que usé en un mismo proyecto.</p>
+    <div class="map" role="radiogroup" aria-label="Tecnologías" aria-describedby="stars-intro">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {lines.map((d, i) => <path d={d} class:list={{ active: stars[i] === selected }} />)}
+      </svg>
+      {stars.map(star => (
+        <label style={`left:${star.x}%;top:${star.y}%`}>
+          <input type="radio" name="estrella" value={star.name} checked={star === selected}
+            data-cases={star.cases.join(' ')} aria-controls="star-projects" />
+          <span>{star.name}</span>
+        </label>
+      ))}
+    </div>
+  </div>
+  <div class="selection" id="star-projects">
+    <h4 aria-live="polite" aria-atomic="true">
+      <strong>{selected.name}</strong>
+      <span>{selected.cases.length} proyectos</span>
+    </h4>
+    <ul>
+      {projects.map((p, i) => (
+        <li hidden={!selected.cases.includes(i)}>
+          <a href={`#${p.anchor}`}>
+            <span>{p.title}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  const sky = document.querySelector<HTMLElement>('#constelacion')!;
+  const stars = [...sky.querySelectorAll<HTMLInputElement>('input[name="estrella"]')];
+  const paths = sky.querySelectorAll('path');
+  const projects = sky.querySelectorAll('li');
+  const title = sky.querySelector('h4 strong')!;
+  const count = sky.querySelector('h4 span')!;
+  function select() {
+    const index = stars.findIndex(star => star.checked);
+    if (index < 0) return;
+    const star = stars[index];
+    const cases = star.dataset.cases!.split(' ').map(Number);
+    paths.forEach((path, i) => path.classList.toggle('active', i === index));
+    projects.forEach((project, i) => { project.hidden = !cases.includes(i); });
+    title.textContent = star.value;
+    count.textContent = cases.length === 1 ? '1 proyecto' : `${cases.length} proyectos`;
+  }
+  sky.addEventListener('change', select);
+  window.addEventListener('pageshow', select);
+</script>
+
+<style>
+  #constelacion {
+    display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+    margin-bottom: 20px; border: 1px solid var(--line-strong); border-radius: 20px;
+    overflow: clip; background: var(--surface);
+  }
+  .sky, .selection { min-width: 0; padding: clamp(20px, 2.5vw, 32px); }
+  .sky {
+    background: radial-gradient(ellipse at 48% 50%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 68%),
+      radial-gradient(ellipse at 5% 100%, color-mix(in srgb, var(--violet) 11%, transparent), transparent 60%), var(--bg);
+  }
+  h3, h4 { font-size: clamp(1.35rem, 2.2vw, 1.65rem); margin: 0 0 8px; letter-spacing: -.04em; }
+  p { color: var(--muted); font-size: .93rem; line-height: 1.55; margin: 0; }
+  .map { position: relative; height: clamp(310px, 27vw, 360px); margin: 10px -12px -8px; }
+  .map::before {
+    position: absolute; content: ''; inset: 0; pointer-events: none; opacity: .54;
+    background: radial-gradient(circle, var(--violet) 1px, transparent 1.2px) 11px 13px / 121px 83px,
+      radial-gradient(circle, var(--accent) .8px, transparent 1px) 0 0 / 71px 97px,
+      radial-gradient(circle, var(--dim) .75px, transparent 1px) 13px 0 / 43px 53px;
+  }
+  svg { position: absolute; width: 100%; height: 100%; inset: 0; pointer-events: none; }
+  path { fill: none; stroke: var(--violet); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .085; }
+  path.active { stroke: var(--accent); opacity: .85; stroke-width: 1.5; }
+  label {
+    position: absolute; transform: translate(-50%, -16px); min-width: 44px; height: 52px;
+    display: grid; justify-items: center; grid-template-rows: 32px 1fr; align-items: center; cursor: pointer;
+  }
+  input {
+    position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+    opacity: 0; cursor: pointer;
+  }
+  label::before {
+    content: ''; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--violet); box-shadow: 0 0 0 4px var(--surface-raised), 0 0 18px var(--violet);
+  }
+  label:has(:checked)::before {
+    width: 15px; height: 15px; background: var(--accent);
+    box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--accent), 0 0 23px var(--accent);
+  }
+  label span {
+    color: var(--muted); font-size: .88rem; font-weight: 570; line-height: 1.35;
+    padding: 1px 5px; background: var(--bg); border-radius: 5px; white-space: nowrap;
+  }
+  label:hover span, input:checked + span { color: var(--accent); font-weight: 700; }
+  input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .selection { align-self: center; }
+  h4 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 18px; }
+  h4 span { color: var(--violet); font: 600 .84rem 'DM Sans', sans-serif; letter-spacing: 0; }
+  ul { list-style: none; }
+  a {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 16px 1px; font-size: .97rem; font-weight: 550; border-top: 1px solid var(--line);
+  }
+  a span:last-child { font-size: 1.1rem; color: var(--accent); }
+  a:hover { color: var(--accent); }
+  @media (max-width: 860px) {
+    #constelacion { grid-template-columns: 1fr; }
+    .selection { align-self: start; }
+    h4 { margin-bottom: 10px; }
+    a { padding: 12px 1px; }
+  }
+  @media (max-width: 500px) {
+    label span { font-size: clamp(.72rem, 3.3vw, .83rem); padding-inline: 2px; }
+    .map { margin-inline: -16px; }
+  }
+</style>

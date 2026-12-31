@@ -1,6 +1,7 @@
 ---
+import OwlMark from './OwlMark.astro';
 import { FaGithub, FaLinkedin } from 'react-icons/fa6';
-import { FiArrowDownRight, FiChevronDown, FiDownload, FiMail, FiMapPin, FiPause, FiPlay } from 'react-icons/fi';
+import { FiArrowDownRight, FiChevronDown, FiDownload, FiMail, FiMapPin, FiPause, FiPlay, FiTerminal, FiBriefcase } from 'react-icons/fi';
 import { profile } from '../data/profile';
 import ProfileBadge from './ProfileBadge.astro';
 import '../styles/hero.css';
@@ -44,15 +45,19 @@ import '../styles/hero.css';
         <span><FiMapPin aria-hidden="true" />{profile.location}</span>
       </div>
     </div>
+    <div class="hero-foot">
+      <nav class="hero-tools" aria-label="Explorar el portafolio" data-enhanced>
+        <a href="#vision" aria-haspopup="dialog"><OwlMark /><span>Visión de búho</span></a>
+        <a href="#terminal" aria-haspopup="dialog" aria-keyshortcuts="/"><FiTerminal aria-hidden="true" /> Terminal <kbd>/</kbd></a>
+        <a href="#reclutador"><FiBriefcase aria-hidden="true" /><span data-recruiter-label>Modo reclutador</span></a>
+      </nav>
+      <button type="button" data-motion data-enhanced aria-label="Pausar animaciones" title="Pausar animaciones">
+        <FiPause aria-hidden="true" /><FiPlay aria-hidden="true" />
+      </button>
+    </div>
     <div class="hero-visual">
       <ProfileBadge />
     </div>
-  </div>
-  <div class="container hero-foot">
-    <a href="#proyectos"><span aria-hidden="true"></span>Explora mi trabajo</a>
-    <button type="button" data-motion data-enhanced aria-label="Pausar animaciones" title="Pausar animaciones">
-      <FiPause aria-hidden="true" /><FiPlay aria-hidden="true" />
-    </button>
   </div>
 </section>
 

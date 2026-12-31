@@ -25,6 +25,11 @@ const links = [
     <details class="mobile-nav">
       <summary aria-label="Abrir menú"><span></span><span></span><span></span></summary>
       <nav aria-label="Navegación móvil">
+        <a href="#vision" aria-haspopup="dialog" data-enhanced>Visión de búho</a>
+        <a href="#terminal" aria-haspopup="dialog" data-enhanced>Terminal</a>
+        <a href="#reclutador" data-enhanced>Modo reclutador</a>
+        <a href="#incidente">Incidente en producción</a>
+        <a href="#constelacion" data-enhanced>Constelación tecnológica</a>
         {links.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
       </nav>
     </details>

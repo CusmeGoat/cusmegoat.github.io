@@ -1,5 +1,6 @@
 ---
 import Architecture from './Architecture';
+import Incident from './Incident.astro';
 import Deployment from './Deployment';
 import SectionIntro from './SectionIntro.astro';
 import '../styles/lab.css';
@@ -7,7 +8,8 @@ import '../styles/lab.css';
 
 <section class="section lab" id="laboratorio">
   <div class="container">
-    <SectionIntro number="05" eyebrow="LABORATORIO" title="Cómo funciona por dentro." description="Descubre cómo una pregunta llega a una base de datos y cómo se pone en marcha una nueva versión sin interrumpir el servicio." />
+    <SectionIntro number="05" eyebrow="LABORATORIO" title="Cómo funciona por dentro." description="Resuelve un incidente en OpenShift, explora la búsqueda de AgroCommunity o simula el despliegue de una nueva versión." />
+    <Incident />
     <div class="lab-case" id="arquitectura">
       <Architecture client:visible />
     </div>

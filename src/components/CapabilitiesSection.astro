@@ -1,5 +1,6 @@
 ---
 import { profile } from '../data/profile';
+import Constellation from './Constellation.astro';
 import SectionIntro from './SectionIntro.astro';
 import { FiCode, FiDatabase, FiGitBranch, FiSmartphone } from 'react-icons/fi';
 const symbols = [FiCode, FiDatabase, FiGitBranch, FiSmartphone];
@@ -8,6 +9,7 @@ const symbols = [FiCode, FiDatabase, FiGitBranch, FiSmartphone];
 <section id="capacidades" class="section capabilities-section">
   <div class="container">
     <SectionIntro number="06" eyebrow="HABILIDADES" title="De la idea a producción." description="Qué hago en cada etapa y con qué herramientas he trabajado." />
+    <Constellation />
     <div class="capability-grid">
       {profile.capabilities.map((capability, i) => {
         const Icon = symbols[i] ?? FiCode;

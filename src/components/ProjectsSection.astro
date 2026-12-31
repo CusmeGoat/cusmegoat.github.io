@@ -7,7 +7,7 @@ import '../styles/showcase.css';
 
 <section id="proyectos" class="section projects-section">
   <div class="container">
-    <SectionIntro number="01" eyebrow="PROYECTOS" title="Aplicaciones en acción." description="Prueba una consulta, genera un borrador para un despliegue o registra un gasto. Las tres demos usan datos de ejemplo en tu navegador." />
+    <SectionIntro number="01" eyebrow="PROYECTOS" title="Aplicaciones en acción." description="Pregunta por un trámite, prepara un pase o registra un gasto. Activa la visión de búho para explorar la arquitectura de cada proyecto." />
     <div class="showcase">
       {profile.projects.map((project) => <ProjectCard project={project} />)}
     </div>
@@ -16,7 +16,7 @@ import '../styles/showcase.css';
       <p>Estos son mis aportes en equipos de desarrollo. Los casos omiten datos y nombres internos.</p>
     </div>
     <div class="projects-grid">
-      {profile.workProjects.map((project) => <ProjectCard project={project} />)}
+      {profile.workProjects.map((project, index) => <ProjectCard project={project} anchor={`caso-${index + 1}`} />)}
     </div>
   </div>
 </section>

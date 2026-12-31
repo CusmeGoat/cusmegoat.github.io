@@ -117,6 +117,32 @@ html:not(.js) [data-enhanced] { display: none !important; }
 .cv-download-panel small { flex-basis: 100%; color: var(--muted); font-size: .8125rem; }
 
 
+/* Estimate offscreen content until the browser measures each section.
+   Keep the real dimensions for print and when navigating to a specific section. */
+@media screen {
+  html:not(:has(main :target)) main > .section {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto var(--estimate, 600px);
+  }
+  #proyectos { --estimate: 2050px; }
+  #skills { --estimate: 1100px; }
+  #experiencia { --estimate: 730px; }
+  #laboratorio { --estimate: 1450px; }
+  #capacidades { --estimate: 1700px; }
+}
+@media screen and (max-width: 980px) {
+  #proyectos { --estimate: 3300px; }
+  #skills { --estimate: 1750px; }
+  #capacidades { --estimate: 2280px; }
+}
+@media screen and (max-width: 640px) {
+  #proyectos { --estimate: 5300px; }
+  #skills { --estimate: 2500px; }
+  #experiencia { --estimate: 1040px; }
+  #laboratorio { --estimate: 1800px; }
+  #capacidades { --estimate: 3270px; }
+}
+
 .section { padding: clamp(48px, 5.6vw, 82px) 0; border-bottom: 1px solid var(--line); }
 .section-intro { max-width: 800px; margin-bottom: 30px; }
 .section-label { display: flex; align-items: center; gap: 18px; margin-bottom: 23px; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .18em; }
@@ -134,23 +160,7 @@ html:not(.js) [data-enhanced] { display: none !important; }
 .profile-points p { margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
 
 .experience-section { background: var(--bg); }
-.timeline { position: relative; }
-.timeline::before { content: ''; position: absolute; top: 0; bottom: 0; left: 222px; width: 1px; background: var(--line-strong); }
-.timeline-item { position: relative; display: grid; grid-template-columns: 200px 1fr; gap: 68px; padding-bottom: 28px; }
-.timeline-item:last-child { padding-bottom: 0; }
-.timeline-date { padding-top: 28px; color: #8ea8cb; font-size: 12px; font-weight: 700; text-align: right; text-transform: uppercase; letter-spacing: .1em; }
-.timeline-marker { position: absolute; left: 216px; top: 28px; z-index: 1; width: 13px; height: 13px; border: 3px solid var(--bg); border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px var(--accent-dark); }
-.timeline-card { padding: 29px 34px 32px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
-.timeline-featured .timeline-card { border-color: rgba(99,199,255,.34); background: linear-gradient(145deg, #211e38, var(--surface) 75%); }
-.timeline-card-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
-.card-index, .experience-type { color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .14em; }
-.experience-type { color: #91aaca; letter-spacing: .05em; }
-.timeline-card h3 { margin-bottom: 6px; font-size: clamp(20px, 2.4vw, 28px); letter-spacing: -.035em; }
-.organization { margin-bottom: 20px; color: var(--accent); font-size: 13px; font-weight: 700; }
-.timeline-summary { max-width: 760px; margin-bottom: 20px; color: #c4d5ed; font-size: 14px; line-height: 1.75; }
-.timeline-card ul { display: grid; gap: 10px; list-style: none; }
-.timeline-card li { position: relative; padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.58; }
-.timeline-card li::before { content: ''; position: absolute; left: 1px; top: .65em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.card-index { color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .14em; }
 
 .capabilities-section { background: var(--bg-soft); }
 .capability-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
@@ -264,12 +274,6 @@ html:not(.js) [data-enhanced] { display: none !important; }
 
   .section-intro { margin-bottom: 34px; }
   .profile-points, .capability-grid { grid-template-columns: 1fr; }
-  .timeline::before { left: 6px; }
-  .timeline-item { grid-template-columns: 1fr; gap: 11px; padding-left: 30px; }
-  .timeline-date { padding-top: 3px; text-align: left; }
-  .timeline-marker { left: 0; top: 5px; }
-  .timeline-card { padding: 23px 20px; }
-  .timeline-card-top { align-items: start; }
   .capability-card { min-height: 0; }
   .language-strip { grid-template-columns: 1fr; gap: 14px; }
   .training-panel { padding: 22px 20px; }
@@ -310,11 +314,7 @@ html:not(.js) [data-enhanced] { display: none !important; }
 [data-theme="light"] .button-secondary { background: rgba(255,255,255,.7); }
 [data-theme="light"] .profile-section { background: linear-gradient(180deg, #eef5ff, #f7faff); }
 [data-theme="light"] .experience-section, [data-theme="light"] .education-section { background: #f7faff; }
-[data-theme="light"] .timeline-marker { border-color: #f7faff; }
-[data-theme="light"] .timeline-date, [data-theme="light"] .experience-type { color: var(--dim); }
-[data-theme="light"] .timeline-card, [data-theme="light"] .training-panel { background: #fff; }
-[data-theme="light"] .timeline-featured .timeline-card { background: linear-gradient(145deg, #eaf3ff, #fff 75%); border-color: rgba(7,91,206,.27); }
-[data-theme="light"] .timeline-summary { color: #344d6d; }
+[data-theme="light"] .training-panel { background: #fff; }
 [data-theme="light"] .capabilities-section { background: #edf4ff; }
 [data-theme="light"] .capability-card { background: linear-gradient(160deg, #fff, #f7faff 72%); box-shadow: 0 13px 35px rgba(23,70,135,.05); }
 [data-theme="light"] .tech-list li { color: #214d84; background: #eef5ff; border-color: rgba(7,91,206,.15); }
@@ -330,3 +330,12 @@ html:not(.js) [data-enhanced] { display: none !important; }
 [data-theme="light"] .contact-card-footer { border-color: var(--line); }
 [data-theme="light"] .site-footer { background: #e8f1fc; }
 [data-theme="light"] .mobile-nav nav { background: #fff; box-shadow: 0 18px 45px rgba(29,67,123,.18); }
+
+.explorer-dialog {
+  padding: 0; max-width: calc(100% - 24px); max-height: 90dvh; color: var(--text);
+  background: var(--bg-soft); border: 1px solid var(--line-strong); border-radius: 20px;
+  box-shadow: 0 24px 100px #04041966; overscroll-behavior: contain;
+}
+.explorer-dialog::backdrop { background: rgb(4 5 17 / 74%); }
+html:has(.explorer-dialog[open]) { overflow: hidden; }
+#explorer-error { position: fixed; inset: auto 5% 12px; padding: 12px; background: var(--surface-raised); color: var(--text); border-radius: 12px; z-index: 25; }
